@@ -1,0 +1,10 @@
+{
+  "description": "중학생이 주기율표와 원소를 쉽게 익히도록 진행 상황, 4지선다 퀴즈, 오답 복습, 학습 통계를 제공하는 모바일 학습 앱입니다.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
