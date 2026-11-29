@@ -3360,3 +3360,44 @@ html[data-theme="light"] .auth-logo b, html[data-theme="system"] .auth-logo b { 
   html[data-theme="system"] .auth-glass { border-color: rgba(255,255,255,.16); background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.028) 48%, rgba(255,255,255,.045)); }
   html[data-theme="system"] .auth-field input { color: #f2f2f2; border-color: rgba(255,255,255,.13); background: rgba(0,0,0,.19); }
 }
+
+/* Focused recovery states keep the auth surface app-like on desktop and mobile. */
+.auth-layout-focused {
+  width: min(420px, 100%);
+  min-height: calc(100vh - clamp(40px, 10vw, 124px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-layout-focused .auth-form-glass {
+  max-width: 420px;
+  justify-self: center;
+}
+.auth-form-description {
+  margin-top: 14px;
+  color: #929292;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.auth-recovery-note {
+  margin-top: 16px;
+  color: #686868;
+  font-size: 9px;
+  text-align: center;
+}
+.auth-back-link {
+  display: block;
+  min-height: 40px;
+  margin: 10px auto 0;
+  padding: 0 10px;
+  color: #a8a8a8;
+  font-size: 10px;
+}
+.auth-back-link:hover { color: #fff; }
+@media (max-width: 760px) {
+  .auth-layout-focused { min-height: calc(100vh - 44px); }
+  .auth-layout-focused .auth-form-glass { margin-top: 0; }
+  .auth-form-description { font-size: 11px; }
+  .auth-field input, .auth-primary { min-height: 50px; }
+  .auth-password-toggle { min-height: 34px; bottom: 8px; }
+}

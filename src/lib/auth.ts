@@ -73,6 +73,12 @@ export async function resetPasswordForEmail(email: string): Promise<void> {
   if (error) throw error;
 }
 
+export async function updatePassword(password: string): Promise<void> {
+  const client = requireClient();
+  const { error } = await client.auth.updateUser({ password });
+  if (error) throw error;
+}
+
 export async function signOut(): Promise<void> {
   const client = requireClient();
   const { error } = await client.auth.signOut();
