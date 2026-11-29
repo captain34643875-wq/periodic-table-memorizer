@@ -56,7 +56,9 @@ export async function signInWithEmail(email: string, password: string): Promise<
   };
 }
 
-export async function signInWithOAuth(provider: "google" | "github"): Promise<void> {
+export type OAuthProvider = "google" | "apple" | "kakao" | "azure" | "github";
+
+export async function signInWithOAuth(provider: OAuthProvider): Promise<void> {
   const client = requireClient();
   const { error } = await client.auth.signInWithOAuth({
     provider,

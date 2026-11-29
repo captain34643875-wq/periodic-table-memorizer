@@ -3401,3 +3401,149 @@ html[data-theme="light"] .auth-logo b, html[data-theme="system"] .auth-logo b { 
   .auth-field input, .auth-primary { min-height: 50px; }
   .auth-password-toggle { min-height: 34px; bottom: 8px; }
 }
+
+/* Authentication is intentionally a single vertical app column at every breakpoint. */
+.auth-layout-stack {
+  width: min(480px, 100%);
+  min-height: calc(100vh - clamp(40px, 10vw, 124px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.auth-layout-stack .auth-intro {
+  width: 100%;
+  padding: 10px 0 0;
+  text-align: center;
+}
+.auth-layout-stack .auth-brand {
+  justify-content: center;
+}
+.auth-layout-stack .auth-intro-copy {
+  max-width: none;
+  margin: 34px auto 0;
+}
+.auth-layout-stack .auth-intro-copy h1 {
+  max-width: none;
+  font-size: clamp(32px, 5vw, 44px);
+}
+.auth-layout-stack .auth-intro-copy p {
+  max-width: 380px;
+  margin: 16px auto 0;
+}
+.auth-layout-stack .auth-proof-row {
+  justify-content: center;
+  margin-top: 25px;
+}
+.auth-layout-stack .auth-form-glass {
+  max-width: none;
+  margin-top: 28px;
+  justify-self: auto;
+}
+.auth-layout-stack.auth-layout-focused {
+  width: min(420px, 100%);
+  min-height: calc(100vh - clamp(40px, 10vw, 124px));
+  justify-content: center;
+}
+.auth-layout-stack.auth-layout-focused .auth-form-glass {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .auth-layout-stack {
+    width: 100%;
+    min-height: auto;
+    padding: 10px 0 28px;
+  }
+  .auth-layout-stack .auth-intro {
+    padding-top: 0;
+  }
+  .auth-layout-stack .auth-intro-copy {
+    margin-top: 38px;
+  }
+  .auth-layout-stack .auth-intro-copy h1 {
+    font-size: clamp(32px, 11vw, 44px);
+  }
+  .auth-layout-stack .auth-proof-row {
+    margin-top: 25px;
+  }
+  .auth-layout-stack .auth-form-glass {
+    margin-top: 28px;
+  }
+  .auth-layout-stack.auth-layout-focused {
+    min-height: calc(100vh - 44px);
+    padding: 10px 0 28px;
+  }
+}
+
+/* Refined liquid-glass treatment: layered reflection, adaptive depth, and tactile controls. */
+.auth-glass {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(255,255,255,.18);
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035) 46%, rgba(255,255,255,.055));
+  box-shadow: 0 28px 70px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.28), inset 0 -1px rgba(0,0,0,.28);
+  backdrop-filter: blur(30px) saturate(1.2);
+  -webkit-backdrop-filter: blur(30px) saturate(1.2);
+}
+.auth-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(116deg, rgba(255,255,255,.13), transparent 24%, transparent 70%, rgba(255,255,255,.035));
+  opacity: .72;
+}
+.auth-form-glass > * { position: relative; z-index: 1; }
+.auth-tabs,
+.auth-field input,
+.auth-social-row button {
+  backdrop-filter: blur(16px) saturate(1.12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.12);
+}
+.auth-tabs button,
+.auth-social-row button,
+.auth-password-toggle,
+.auth-back-link { transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.auth-tabs button.active {
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.08));
+  box-shadow: inset 0 1px rgba(255,255,255,.22), 0 4px 14px rgba(0,0,0,.12);
+}
+.auth-field input:hover:not(:focus) { border-color: rgba(255,255,255,.23); background: rgba(255,255,255,.025); }
+.auth-primary { box-shadow: 0 12px 28px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.92), inset 0 -1px rgba(0,0,0,.08); }
+.auth-primary:focus-visible,
+.auth-social-row button:focus-visible,
+.auth-tabs button:focus-visible,
+.auth-password-toggle:focus-visible,
+.auth-back-link:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: 3px; }
+html[data-theme="light"] .auth-glass,
+html[data-theme="system"] .auth-glass {
+  border-color: rgba(15,23,42,.15);
+  background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(255,255,255,.58) 52%, rgba(255,255,255,.7));
+  box-shadow: 0 25px 60px rgba(15,23,42,.13), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(15,23,42,.04);
+}
+html[data-theme="light"] .auth-glass::before,
+html[data-theme="system"] .auth-glass::before { background: linear-gradient(116deg, rgba(255,255,255,.58), transparent 28%, transparent 72%, rgba(255,255,255,.2)); }
+@media (prefers-reduced-motion: reduce) {
+  .auth-tabs button, .auth-social-row button, .auth-password-toggle, .auth-back-link { transition: none; }
+}
+
+/* Provider buttons stay neutral as surfaces; brand color is limited to the mark. */
+.auth-social-button { min-width: 0; }
+.auth-social-button b { display: inline-grid; width: 20px; height: 20px; place-items: center; border-radius: 6px; color: #fff; font-size: 12px; line-height: 1; }
+.auth-social-button.google b { background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%); }
+.auth-social-button.apple b { color: #111214; background: #f2f2f2; font-size: 11px; }
+.auth-social-button.kakao b { color: #17120b; background: #fee500; font-size: 14px; }
+.auth-social-button.microsoft b { color: #fff; background: conic-gradient(from 90deg, #f25022 0 25%, #7fba00 25% 50%, #00a4ef 50% 75%, #ffb900 75%); font-size: 15px; }
+.auth-social-button.github b { background: #24292f; font-size: 13px; }
+.auth-social-button:hover:not(:disabled) b { transform: scale(1.06); }
+html[data-theme="light"] .auth-social-button.apple b,
+html[data-theme="system"] .auth-social-button.apple b { color: #fff; background: #111827; }
+@media (max-width: 390px) {
+  .auth-social-row { gap: 7px; }
+  .auth-social-button { min-height: 44px; padding-inline: 6px; }
+  .auth-social-button b { width: 18px; height: 18px; }
+}
