@@ -2606,3 +2606,64 @@ html[data-theme="dark"] .path-step.locked .path-node { box-shadow: 0 0 0 6px #12
 .bottom-nav button.active svg { stroke: #FFFFFF !important; }
 .bottom-nav button.active::after { background: #FFFFFF !important; box-shadow: 0 0 10px rgba(255,255,255,.45) !important; }
 .bottom-nav button.active { background: rgba(255,255,255,.09) !important; border-color: rgba(255,255,255,.24) !important; }
+
+/* 90% monochrome / 10% blue accent: blue returns only to learning progress and selection. */
+:root {
+  --bg: #050505;
+  --surface: #0B0B0B;
+  --surface-glass: rgba(255,255,255,.035);
+  --line: rgba(255,255,255,.14);
+  --text: #FFFFFF;
+  --muted: #929292;
+  --muted-soft: #686868;
+  --brand: #3182F6;
+}
+html[data-theme="dark"] body, html[data-theme="dark"] .page-shell, html[data-theme="dark"] .mobile-app { background: #050505; }
+html[data-theme="dark"] .mobile-app { box-shadow: 0 0 90px rgba(0,0,0,.64); }
+.xp-pill, .app-header .streak, .app-header .streak strong,
+.continue-button small, .mode-kicker, .quiz-topline b, .result-xp,
+.question-meta > span, .table-scroll-hint, .element-hero > div p {
+  color: #E5E5E5 !important;
+}
+.progress-track span, .quiz-progress i {
+  background: #3182F6 !important;
+  box-shadow: 0 0 10px rgba(49,130,246,.18);
+}
+.path-step.current {
+  background: rgba(255,255,255,.045) !important;
+  border-color: rgba(49,130,246,.72) !important;
+}
+.path-step.current > span:nth-child(2) small, .path-step.current > b { color: #9FC5FF !important; }
+.path-step.current .path-node { background: #102A50 !important; border-color: #3182F6 !important; color: #FFFFFF !important; }
+.mode-switch button.active { background: rgba(49,130,246,.08) !important; border-color: rgba(49,130,246,.62) !important; }
+.question-meta button { color: #C8DFFF !important; border-color: rgba(49,130,246,.36) !important; background: rgba(49,130,246,.055) !important; }
+.answers button > span { border-color: rgba(255,255,255,.3) !important; color: #D4D4D4 !important; }
+.answers button.answer-selected { border-color: rgba(49,130,246,.78) !important; background: rgba(49,130,246,.1) !important; }
+.input-answer input:focus, .setting-row select:hover, .setting-row select:focus { border-color: rgba(49,130,246,.68) !important; box-shadow: 0 0 0 3px rgba(49,130,246,.1) !important; }
+.profile-atom { border-color: rgba(255,255,255,.38) !important; background: rgba(255,255,255,.055) !important; }
+.profile-atom span { background: transparent !important; color: #D4D4D4 !important; }
+.bottom-nav button.active {
+  background: rgba(255,255,255,.09) !important;
+  border-color: rgba(255,255,255,.24) !important;
+  color: #FFFFFF !important;
+}
+.bottom-nav button.active svg { stroke: #FFFFFF !important; }
+.bottom-nav button.active::after {
+  background: #3182F6 !important;
+  box-shadow: 0 0 10px rgba(49,130,246,.45) !important;
+}
+/* Light mode keeps dark, readable labels instead of inheriting the dark active state. */
+html[data-theme="light"] .bottom-nav button,
+html[data-theme="system"] .bottom-nav button { color: #667085 !important; }
+html[data-theme="light"] .bottom-nav button.active,
+html[data-theme="system"] .bottom-nav button.active {
+  color: #111827 !important;
+  background: rgba(49,130,246,.08) !important;
+  border-color: rgba(49,130,246,.2) !important;
+}
+html[data-theme="light"] .bottom-nav button.active span,
+html[data-theme="system"] .bottom-nav button.active span { color: #111827 !important; }
+html[data-theme="light"] .bottom-nav button.active svg,
+html[data-theme="system"] .bottom-nav button.active svg { stroke: #185ABD !important; }
+html[data-theme="light"] .bottom-nav button.active::after,
+html[data-theme="system"] .bottom-nav button.active::after { background: #3182F6 !important; }
