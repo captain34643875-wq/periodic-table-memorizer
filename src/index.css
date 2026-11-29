@@ -2730,3 +2730,165 @@ html[data-theme="dark"] .path-step.locked .path-node { box-shadow: 0 0 0 6px #11
 .answers button > span { color: #A1A1A1 !important; }
 html[data-theme="light"] .bottom-nav button { color: #667085 !important; }
 html[data-theme="light"] .bottom-nav button.active, html[data-theme="light"] .bottom-nav button.active span { color: #111827 !important; }
+
+/* Theme priority fix: light mode uses dark labels; system follows the OS with the same design tokens. */
+html[data-theme="light"] {
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-glass: rgba(255,255,255,.72);
+  --text: #111827;
+  --muted: #667085;
+  --muted-soft: #98A2B3;
+}
+html[data-theme="light"] body,
+html[data-theme="light"] .page-shell,
+html[data-theme="light"] .mobile-app { background: #F4F6F8 !important; color: #111827 !important; }
+html[data-theme="light"] .app-header { background: rgba(255,255,255,.78) !important; border-bottom-color: rgba(15,23,42,.14) !important; }
+html[data-theme="light"] .app-header h1,
+html[data-theme="light"] .app-header span,
+html[data-theme="light"] .section-line > strong,
+html[data-theme="light"] .question > h2,
+html[data-theme="light"] .mode-switch button strong,
+html[data-theme="light"] .setting-row span strong,
+html[data-theme="light"] .setting-link span strong,
+html[data-theme="light"] .result-hero > strong { color: #111827 !important; }
+html[data-theme="light"] .screen-intro p,
+html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .section-line p,
+html[data-theme="light"] .quiz-topline,
+html[data-theme="light"] .quiz-exit,
+html[data-theme="light"] .question > p,
+html[data-theme="light"] .quiz-options > p,
+html[data-theme="light"] .setting-row span small,
+html[data-theme="light"] .setting-link span small,
+html[data-theme="light"] .source-note,
+html[data-theme="light"] .result-hero > strong small,
+html[data-theme="light"] .result-hero p,
+html[data-theme="light"] .bottom-nav button { color: #667085 !important; }
+html[data-theme="light"] .streak-panel,
+html[data-theme="light"] .progress-section,
+html[data-theme="light"] .stats-summary,
+html[data-theme="light"] .question,
+html[data-theme="light"] .quiz-options,
+html[data-theme="light"] .mode-switch,
+html[data-theme="light"] .achievement-section,
+html[data-theme="light"] .result-hero,
+html[data-theme="light"] .profile-panel,
+html[data-theme="light"] .settings-panel,
+html[data-theme="light"] .path-step,
+html[data-theme="light"] .continue-button,
+html[data-theme="light"] .weak-section,
+html[data-theme="light"] .tip,
+html[data-theme="light"] .achievement-grid div { background: rgba(255,255,255,.72) !important; color: #111827 !important; border-color: rgba(15,23,42,.14) !important; }
+html[data-theme="light"] .answers button,
+html[data-theme="light"] .input-answer input,
+html[data-theme="light"] .choice,
+html[data-theme="light"] .setting-row select { color: #111827 !important; background: rgba(255,255,255,.78) !important; border-color: rgba(15,23,42,.15) !important; }
+html[data-theme="light"] .bottom-nav { background: rgba(255,255,255,.78) !important; border-color: rgba(15,23,42,.14) !important; }
+html[data-theme="light"] .bottom-nav button.active,
+html[data-theme="light"] .bottom-nav button.active span { color: #111827 !important; }
+html[data-theme="light"] .bottom-nav button.active svg { stroke: #185ABD !important; }
+html[data-theme="light"] .detail-sheet { background: rgba(255,255,255,.9) !important; color: #111827 !important; border-color: rgba(15,23,42,.14) !important; }
+
+html[data-theme="system"] {
+  --bg: #111214;
+  --surface: #1A1B1E;
+  --surface-glass: rgba(26,27,30,.72);
+  --text: #E5E5E5;
+  --muted: #A1A1A1;
+  --muted-soft: #747474;
+}
+html[data-theme="system"] body,
+html[data-theme="system"] .page-shell,
+html[data-theme="system"] .mobile-app { background: #111214 !important; color: #E5E5E5 !important; }
+html[data-theme="system"] .app-header { background: rgba(17,18,20,.82) !important; }
+html[data-theme="system"] .app-header h1,
+html[data-theme="system"] .section-line > strong,
+html[data-theme="system"] .question > h2,
+html[data-theme="system"] .mode-switch button strong,
+html[data-theme="system"] .setting-row span strong,
+html[data-theme="system"] .setting-link span strong,
+html[data-theme="system"] .result-hero > strong { color: #E5E5E5 !important; }
+html[data-theme="system"] .screen-intro p,
+html[data-theme="system"] .section-heading p,
+html[data-theme="system"] .section-line p,
+html[data-theme="system"] .quiz-topline,
+html[data-theme="system"] .quiz-exit,
+html[data-theme="system"] .question > p,
+html[data-theme="system"] .quiz-options > p,
+html[data-theme="system"] .setting-row span small,
+html[data-theme="system"] .setting-link span small,
+html[data-theme="system"] .source-note,
+html[data-theme="system"] .result-hero p,
+html[data-theme="system"] .bottom-nav button { color: #A1A1A1 !important; }
+html[data-theme="system"] .streak-panel,
+html[data-theme="system"] .progress-section,
+html[data-theme="system"] .stats-summary,
+html[data-theme="system"] .question,
+html[data-theme="system"] .quiz-options,
+html[data-theme="system"] .mode-switch,
+html[data-theme="system"] .achievement-section,
+html[data-theme="system"] .result-hero,
+html[data-theme="system"] .profile-panel,
+html[data-theme="system"] .settings-panel,
+html[data-theme="system"] .path-step,
+html[data-theme="system"] .continue-button,
+html[data-theme="system"] .weak-section,
+html[data-theme="system"] .tip,
+html[data-theme="system"] .achievement-grid div { background: rgba(26,27,30,.72) !important; color: #E5E5E5 !important; border-color: rgba(255,255,255,.14) !important; }
+html[data-theme="system"] .bottom-nav { background: rgba(17,18,20,.82) !important; }
+html[data-theme="system"] .bottom-nav button.active,
+html[data-theme="system"] .bottom-nav button.active span { color: #E5E5E5 !important; }
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] {
+    --bg: #F4F6F8;
+    --surface: #FFFFFF;
+    --surface-glass: rgba(255,255,255,.72);
+    --text: #111827;
+    --muted: #667085;
+    --muted-soft: #98A2B3;
+  }
+  html[data-theme="system"] body,
+  html[data-theme="system"] .page-shell,
+  html[data-theme="system"] .mobile-app { background: #F4F6F8 !important; color: #111827 !important; }
+  html[data-theme="system"] .app-header { background: rgba(255,255,255,.78) !important; }
+  html[data-theme="system"] .app-header h1,
+  html[data-theme="system"] .section-line > strong,
+  html[data-theme="system"] .question > h2,
+  html[data-theme="system"] .mode-switch button strong,
+  html[data-theme="system"] .setting-row span strong,
+  html[data-theme="system"] .setting-link span strong,
+  html[data-theme="system"] .result-hero > strong { color: #111827 !important; }
+  html[data-theme="system"] .screen-intro p,
+  html[data-theme="system"] .section-heading p,
+  html[data-theme="system"] .section-line p,
+  html[data-theme="system"] .quiz-topline,
+  html[data-theme="system"] .quiz-exit,
+  html[data-theme="system"] .question > p,
+  html[data-theme="system"] .quiz-options > p,
+  html[data-theme="system"] .setting-row span small,
+  html[data-theme="system"] .setting-link span small,
+  html[data-theme="system"] .source-note,
+  html[data-theme="system"] .result-hero p,
+  html[data-theme="system"] .bottom-nav button { color: #667085 !important; }
+  html[data-theme="system"] .streak-panel,
+  html[data-theme="system"] .progress-section,
+  html[data-theme="system"] .stats-summary,
+  html[data-theme="system"] .question,
+  html[data-theme="system"] .quiz-options,
+  html[data-theme="system"] .mode-switch,
+  html[data-theme="system"] .achievement-section,
+  html[data-theme="system"] .result-hero,
+  html[data-theme="system"] .profile-panel,
+  html[data-theme="system"] .settings-panel,
+  html[data-theme="system"] .path-step,
+  html[data-theme="system"] .continue-button,
+  html[data-theme="system"] .weak-section,
+  html[data-theme="system"] .tip,
+  html[data-theme="system"] .achievement-grid div { background: rgba(255,255,255,.72) !important; color: #111827 !important; border-color: rgba(15,23,42,.14) !important; }
+  html[data-theme="system"] .bottom-nav { background: rgba(255,255,255,.78) !important; }
+  html[data-theme="system"] .bottom-nav button.active,
+  html[data-theme="system"] .bottom-nav button.active span { color: #111827 !important; }
+  html[data-theme="system"] .bottom-nav button.active svg { stroke: #185ABD !important; }
+}
