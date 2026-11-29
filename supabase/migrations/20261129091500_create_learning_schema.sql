@@ -69,7 +69,7 @@ comment on column public.daily_activity.activity_date is 'Calendar date calculat
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = pg_catalog
 as $$
 begin
   new.updated_at = timezone('utc', now());
@@ -88,7 +88,7 @@ for each row execute function public.set_updated_at();
 create or replace function public.prevent_client_xp_mutation()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = pg_catalog
 as $$
 begin
   -- A signed-in browser request has auth.uid(); trusted server-side paths can
@@ -133,84 +133,92 @@ alter table public.xp_transactions enable row level security;
 create policy profiles_select_own
   on public.profiles for select
   to authenticated
-  using (auth.uid() = id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = id);
 
 create policy profiles_insert_own
   on public.profiles for insert
   to authenticated
-  with check (auth.uid() = id);
+  with check ((select auth.uid()) is not null and (select auth.uid()) = id);
 
 create policy profiles_update_own
   on public.profiles for update
   to authenticated
-  using (auth.uid() = id)
-  with check (auth.uid() = id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = id)
+  with check ((select auth.uid()) is not null and (select auth.uid()) = id);
 
 create policy user_progress_select_own
   on public.user_progress for select
   to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy user_progress_insert_own
   on public.user_progress for insert
   to authenticated
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy user_progress_update_own
   on public.user_progress for update
   to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = user_id)
+  with check ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy daily_activity_select_own
   on public.daily_activity for select
   to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy daily_activity_insert_own
   on public.daily_activity for insert
   to authenticated
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy daily_activity_update_own
   on public.daily_activity for update
   to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = user_id)
+  with check ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy study_sessions_select_own
   on public.study_sessions for select
   to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy study_sessions_insert_own
   on public.study_sessions for insert
   to authenticated
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 create policy study_sessions_update_own
   on public.study_sessions for update
   to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = user_id)
+  with check ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
 -- XP ledger reads are private. There are deliberately no client INSERT,
 -- UPDATE, or DELETE policies: XP must be awarded by a trusted server path.
 create policy xp_transactions_select_own
   on public.xp_transactions for select
   to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) is not null and (select auth.uid()) = user_id);
 
--- Make the intended client boundary explicit. service_role and the table owner
--- can perform trusted server-side writes; anon/authenticated cannot write XP.
+-- Make the intended client boundary explicit. Revoke table-level write
+-- privileges first; a column-level revoke cannot override a table-level grant.
 revoke insert, update, delete on table public.xp_transactions from anon, authenticated;
-revoke insert (xp_earned), update (xp_earned) on table public.study_sessions from anon, authenticated;
+revoke insert, update on table public.daily_activity, public.study_sessions from anon, authenticated;
 
 -- Grants are limited to the operations covered by the policies above.
 grant select, insert, update on table public.profiles to authenticated;
 grant select, insert, update on table public.user_progress to authenticated;
-grant select, insert, update on table public.daily_activity to authenticated;
-grant select, insert, update on table public.study_sessions to authenticated;
+grant select on table public.daily_activity to authenticated;
+grant insert (user_id, activity_date, study_minutes, questions_answered, correct_answers)
+  on table public.daily_activity to authenticated;
+grant update (study_minutes, questions_answered, correct_answers)
+  on table public.daily_activity to authenticated;
+grant select on table public.study_sessions to authenticated;
+grant insert (user_id, mode, started_at, completed_at, question_count, correct_count)
+  on table public.study_sessions to authenticated;
+grant update (mode, completed_at, question_count, correct_count)
+  on table public.study_sessions to authenticated;
 grant select on table public.xp_transactions to authenticated;
 
 -- Anonymous clients cannot access authenticated user data.
