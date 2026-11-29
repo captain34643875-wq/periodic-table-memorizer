@@ -56,6 +56,23 @@ export async function signInWithEmail(email: string, password: string): Promise<
   };
 }
 
+export async function signInWithOAuth(provider: "google" | "github"): Promise<void> {
+  const client = requireClient();
+  const { error } = await client.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: window.location.origin },
+  });
+  if (error) throw error;
+}
+
+export async function resetPasswordForEmail(email: string): Promise<void> {
+  const client = requireClient();
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin,
+  });
+  if (error) throw error;
+}
+
 export async function signOut(): Promise<void> {
   const client = requireClient();
   const { error } = await client.auth.signOut();
@@ -109,6 +126,11 @@ export function getAuthErrorMessage(error: unknown, language: "ko" | "en"): stri
   }
   if (code === "validation_failed" || message.includes("invalid email")) {
     return en ? "Enter a valid email address." : "올바른 이메일 주소를 입력해 주세요.";
+  }
+  if (message.includes("provider") && (message.includes("not enabled") || message.includes("unsupported"))) {
+    return en
+      ? "This social login is not enabled in Supabase yet. Ask the project owner to enable the provider and add the callback URL."
+      : "이 소셜 로그인 제공자가 Supabase에서 아직 활성화되지 않았어요. 제공자 설정과 콜백 URL을 먼저 등록해 주세요.";
   }
   if (code === "23505" || message.includes("duplicate key") || message.includes("unique constraint")) {
     return en ? "That nickname is already in use." : "이미 사용 중인 닉네임이에요.";

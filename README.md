@@ -37,12 +37,23 @@
 - 짙은 차콜 배경과 청록색 상호작용 포인트
 - 모션 감소 운영체제 설정 지원
 
+### 계정과 기기 동기화
+
+- Supabase Auth 기반 이메일 회원가입, 로그인, 로그아웃
+- 회원가입 후 닉네임을 `profiles`에 연결
+- 세션 유지와 새로고침 후 자동 로그인
+- Google·GitHub OAuth 연결 준비
+- 로그인 사용자의 원소 학습 상태, 퀴즈 기록, 오답, XP를 Supabase에 동기화
+- 로그인하지 않은 경우에도 로컬 학습 기능을 계속 사용할 수 있는 오프라인 우선 동작
+- 서버 RPC가 퀴즈 정답을 검증하고 중복 이벤트의 XP 중복 지급을 방지
+
 ## 기술 스택
 
 - [React 19](https://react.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Vite 8](https://vite.dev/)
 - [Tailwind CSS 4](https://tailwindcss.com/)
+- [Supabase JavaScript Client](https://supabase.com/docs/reference/javascript/introduction)
 - [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)
 
 ## 시작하기
@@ -59,6 +70,34 @@
 ```bash
 pnpm install
 ```
+
+### Supabase 환경변수
+
+프로젝트 루트에 `.env.local` 파일을 만들고 브라우저에서 사용할 수 있는 두 값만 설정합니다.
+
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-project-key
+```
+
+`.env.local`은 Git에서 제외됩니다. 실제 URL과 Publishable key는 소스 코드, README, GitHub에 직접 넣지 마세요. `service_role` key, Secret key, 데이터베이스 비밀번호는 브라우저 코드에 사용하지 않습니다.
+
+환경변수를 변경한 뒤에는 Vite 개발 서버를 재시작해야 합니다.
+
+```bash
+pnpm dev --host 0.0.0.0 --port 8443
+```
+
+### Supabase migration
+
+Supabase Dashboard의 SQL Editor 또는 관리되는 migration 절차를 사용해 다음 순서로 적용합니다.
+
+1. [`supabase/migrations/20261129091500_create_learning_schema.sql`](./supabase/migrations/20261129091500_create_learning_schema.sql)
+2. [`supabase/migrations/20261129200000_add_verified_learning_sync.sql`](./supabase/migrations/20261129200000_add_verified_learning_sync.sql)
+
+첫 번째 migration은 `profiles`, `user_progress`, `daily_activity`, `study_sessions`, `xp_transactions`와 사용자별 RLS 정책을 생성합니다. 두 번째 migration은 118개 원소 catalog, 퀴즈 정답 검증 RPC, 원소 학습 상태 RPC, idempotent XP 지급 구조를 추가합니다.
+
+클라이언트는 Publishable key로만 동작하며, XP ledger에 직접 쓰지 않습니다. XP와 정답 여부는 서버 함수가 검증하고, `auth.uid()` 기준으로 사용자 자신의 데이터만 조회할 수 있습니다.
 
 ### 개발 서버 실행
 
@@ -91,9 +130,19 @@ pnpm format
 ```text
 .
 ├── src/
-│   ├── App.tsx       # 화면, 원소 데이터, 퀴즈 및 학습 상태
-│   ├── index.css     # 전역 스타일, 모바일 레이아웃 및 애니메이션
-│   └── main.tsx      # React 애플리케이션 진입점
+│   ├── components/
+│   │   ├── AuthScreen.tsx  # 로그인·회원가입·OAuth·프로필 설정 화면
+│   │   └── AuthPanel.tsx   # 설정 화면의 계정 상태와 로그아웃
+│   ├── lib/
+│   │   ├── auth.ts         # Supabase Auth와 profiles 연결
+│   │   ├── learningSync.ts # 원소·퀴즈·XP 서버 동기화
+│   │   └── supabase.ts     # 브라우저용 Supabase client 초기화
+│   ├── App.tsx              # 인증 게이트, 화면, 학습 상태와 퀴즈 흐름
+│   ├── data.ts              # 118개 원소 데이터
+│   ├── index.css            # 전역 스타일, Liquid Glass, 반응형 레이아웃
+│   └── main.tsx             # React 애플리케이션 진입점
+├── supabase/
+│   └── migrations/          # DB schema, RLS, 검증형 학습 동기화 migration
 ├── public/           # 정적 파일
 ├── index.html        # Vite HTML 셸
 ├── package.json      # 의존성과 실행 스크립트
@@ -112,4 +161,16 @@ pnpm format
 
 ## 데이터 저장 방식
 
-학습 완료 원소, 오답 노트, 퀴즈 풀이 수와 정답률, 최근 학습 기록, 효과음·모션 설정은 브라우저 `localStorage`에 저장됩니다. 새로고침해도 유지되며 설정 화면의 데이터 초기화 버튼으로 모두 지울 수 있습니다. 원소 기준 데이터는 PubChem의 기계 판독 주기율표와 IUPAC 주기율표 기준을 사용합니다.
+로그인하지 않은 사용자의 학습 진행, 오답 노트, 통계, 설정은 브라우저 `localStorage`에 저장됩니다. 새로고침 후에도 유지되며 설정 화면의 데이터 초기화 버튼으로 학습 데이터를 초기화할 수 있습니다.
+
+로그인한 사용자는 로컬 상태를 계속 사용할 수 있고, 동시에 Supabase에서 계정별 학습 상태를 불러옵니다. 퀴즈 답안과 XP는 서버 검증 RPC를 통해 저장되며, 동일한 이벤트 ID가 다시 전송되어도 XP가 중복 지급되지 않도록 설계되어 있습니다. 날짜 기반 활동은 한국 사용자 기준 `Asia/Seoul` 날짜를 사용합니다.
+
+원소 기준 데이터는 IUPAC 및 PubChem 주기율표 자료를 기준으로 검증한 118개 원소 데이터를 사용합니다.
+
+## 검증 명령
+
+```bash
+pnpm exec tsc --noEmit
+pnpm build
+git diff --check
+```
