@@ -2450,3 +2450,106 @@ html[data-theme="light"] .streak-panel, html[data-theme="light"] .progress-secti
 }
 html[data-theme="light"] .path-step, html[data-theme="light"] .continue-button { background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.62)); border-color: rgba(15,23,42,.14); box-shadow: 0 14px 32px rgba(15,23,42,.08), inset 0 1px rgba(255,255,255,.95); }
 html[data-theme="light"] .achievement-grid div, html[data-theme="light"] .weak-section, html[data-theme="light"] .tip { background: rgba(255,255,255,.58); border-color: rgba(15,23,42,.12); box-shadow: inset 0 1px rgba(255,255,255,.9); }
+
+/* Final neutral Vanta Black pass: blue is reserved for interaction states, never surfaces. */
+:root {
+  --bg: #050505;
+  --surface-glass: rgba(255,255,255,.035);
+  --line: rgba(255,255,255,.14);
+  --line-soft: rgba(255,255,255,.08);
+  --text: #FFFFFF;
+  --muted: #929292;
+  --brand: #3182F6;
+}
+body, .page-shell, .mobile-app {
+  background: #050505;
+}
+.mobile-app {
+  box-shadow: 0 0 90px rgba(0,0,0,.72);
+}
+.mobile-app::before,
+.mobile-app::after {
+  display: none !important;
+  background: none !important;
+}
+.app-header {
+  background: rgba(15,15,15,.72);
+  border-bottom-color: rgba(255,255,255,.14);
+  box-shadow: 0 10px 28px rgba(0,0,0,.34), inset 0 -1px rgba(255,255,255,.06);
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  backdrop-filter: blur(20px) saturate(1.05);
+}
+.app-header::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+}
+.app-header .streak,
+.xp-pill {
+  background: rgba(255,255,255,.035);
+  border-color: rgba(255,255,255,.14);
+  box-shadow: inset 0 1px rgba(255,255,255,.1), 0 5px 16px rgba(0,0,0,.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  backdrop-filter: blur(20px) saturate(1.05);
+}
+.streak-panel, .progress-section, .stats-summary, .question, .quiz-options,
+.mode-switch, .achievement-section, .result-hero, .profile-panel, .settings-panel,
+.path-step, .continue-button, .weak-section, .tip, .achievement-grid div {
+  background: rgba(255,255,255,.035) !important;
+  border-color: rgba(255,255,255,.14) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.1) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  backdrop-filter: blur(20px) saturate(1.05);
+}
+.path-step.current {
+  background: rgba(255,255,255,.045) !important;
+  border-color: rgba(49,130,246,.7) !important;
+}
+.path-step.completed { background: rgba(255,255,255,.04) !important; }
+.path-step.locked { background: rgba(255,255,255,.025) !important; }
+.profile-panel::after { background: rgba(255,255,255,.035) !important; }
+.detail-sheet {
+  background: rgba(15,15,15,.82) !important;
+  border-color: rgba(255,255,255,.14) !important;
+  box-shadow: 0 -20px 60px rgba(0,0,0,.58), inset 0 1px rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  backdrop-filter: blur(20px) saturate(1.05);
+}
+.easy-note, .hint-box, .test-note {
+  background: rgba(255,255,255,.035) !important;
+  border-color: rgba(255,255,255,.14) !important;
+}
+.bottom-nav {
+  background: rgba(15,15,15,.72) !important;
+  border-color: rgba(255,255,255,.14) !important;
+  box-shadow: 0 20px 48px rgba(0,0,0,.68), inset 0 1px rgba(255,255,255,.14), inset 0 -1px rgba(0,0,0,.3) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  backdrop-filter: blur(20px) saturate(1.05);
+}
+.bottom-nav::before {
+  background: linear-gradient(180deg, rgba(255,255,255,.08), transparent 55%) !important;
+}
+.bottom-nav button:hover { background: rgba(255,255,255,.055) !important; }
+.bottom-nav button.active {
+  color: #FFFFFF !important;
+  background: rgba(255,255,255,.075) !important;
+  border-color: rgba(255,255,255,.18) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.16), 0 7px 20px rgba(0,0,0,.28) !important;
+}
+.bottom-nav button.active svg { stroke: #3182F6; }
+.bottom-nav button.active::after {
+  background: #3182F6;
+  box-shadow: 0 0 10px rgba(49,130,246,.5);
+}
+html[data-theme="light"] body,
+html[data-theme="light"] .page-shell,
+html[data-theme="light"] .mobile-app {
+  background: #F4F6F8;
+}
+html[data-theme="light"] .mobile-app::before,
+html[data-theme="light"] .mobile-app::after { display: none !important; }
+html[data-theme="light"] .app-header { background: rgba(255,255,255,.72); border-bottom-color: rgba(15,23,42,.14); }
+html[data-theme="light"] .streak-panel, html[data-theme="light"] .progress-section, html[data-theme="light"] .stats-summary, html[data-theme="light"] .question, html[data-theme="light"] .quiz-options, html[data-theme="light"] .mode-switch, html[data-theme="light"] .achievement-section, html[data-theme="light"] .result-hero, html[data-theme="light"] .profile-panel, html[data-theme="light"] .settings-panel, html[data-theme="light"] .path-step, html[data-theme="light"] .continue-button, html[data-theme="light"] .weak-section, html[data-theme="light"] .tip, html[data-theme="light"] .achievement-grid div {
+  background: rgba(255,255,255,.72) !important;
+  border-color: rgba(15,23,42,.14) !important;
+  box-shadow: 0 18px 40px rgba(15,23,42,.09), inset 0 1px rgba(255,255,255,.9) !important;
+}
+html[data-theme="light"] .bottom-nav { background: rgba(255,255,255,.72) !important; border-color: rgba(15,23,42,.14) !important; }
