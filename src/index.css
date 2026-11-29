@@ -2892,3 +2892,52 @@ html[data-theme="system"] .bottom-nav button.active span { color: #E5E5E5 !impor
   html[data-theme="system"] .bottom-nav button.active span { color: #111827 !important; }
   html[data-theme="system"] .bottom-nav button.active svg { stroke: #185ABD !important; }
 }
+
+/* Final light-mode contrast pass: child labels must not inherit dark glass colors. */
+html[data-theme="light"] .element-cell {
+  color: #111827 !important;
+  background: color-mix(in srgb, var(--cat) 7%, #FFFFFF) !important;
+  border-color: color-mix(in srgb, var(--cat) 38%, rgba(15,23,42,.18)) !important;
+}
+html[data-theme="light"] .element-cell strong { color: #111827 !important; }
+html[data-theme="light"] .element-cell .atomic-no { color: #344054 !important; }
+html[data-theme="light"] .element-cell .element-name { color: #475467 !important; }
+html[data-theme="light"] .path-step,
+html[data-theme="light"] .continue-button { color: #111827 !important; }
+html[data-theme="light"] .path-step > span:nth-child(2) strong,
+html[data-theme="light"] .continue-button strong { color: #111827 !important; }
+html[data-theme="light"] .path-step > span:nth-child(2) em { color: #667085 !important; }
+html[data-theme="light"] .path-step > b,
+html[data-theme="light"] .continue-button b { color: #475467 !important; }
+html[data-theme="light"] .path-step.current > span:nth-child(2) small,
+html[data-theme="light"] .path-step.current > b { color: #185ABD !important; }
+html[data-theme="light"] .path-step.completed > span:nth-child(2) small,
+html[data-theme="light"] .path-step.completed > b { color: #3F6212 !important; }
+html[data-theme="light"] .path-step.locked > span:nth-child(2) small,
+html[data-theme="light"] .path-step.locked > b { color: #667085 !important; }
+html[data-theme="light"] .continue-button small { color: #185ABD !important; }
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .element-cell {
+    color: #111827 !important;
+    background: color-mix(in srgb, var(--cat) 7%, #FFFFFF) !important;
+    border-color: color-mix(in srgb, var(--cat) 38%, rgba(15,23,42,.18)) !important;
+  }
+  html[data-theme="system"] .element-cell strong { color: #111827 !important; }
+  html[data-theme="system"] .element-cell .atomic-no { color: #344054 !important; }
+  html[data-theme="system"] .element-cell .element-name { color: #475467 !important; }
+  html[data-theme="system"] .path-step,
+  html[data-theme="system"] .continue-button { color: #111827 !important; }
+  html[data-theme="system"] .path-step > span:nth-child(2) strong,
+  html[data-theme="system"] .continue-button strong { color: #111827 !important; }
+  html[data-theme="system"] .path-step > span:nth-child(2) em { color: #667085 !important; }
+  html[data-theme="system"] .path-step > b,
+  html[data-theme="system"] .continue-button b { color: #475467 !important; }
+  html[data-theme="system"] .path-step.current > span:nth-child(2) small,
+  html[data-theme="system"] .path-step.current > b { color: #185ABD !important; }
+  html[data-theme="system"] .path-step.completed > span:nth-child(2) small,
+  html[data-theme="system"] .path-step.completed > b { color: #3F6212 !important; }
+  html[data-theme="system"] .path-step.locked > span:nth-child(2) small,
+  html[data-theme="system"] .path-step.locked > b { color: #667085 !important; }
+  html[data-theme="system"] .continue-button small { color: #185ABD !important; }
+}
