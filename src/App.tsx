@@ -63,6 +63,7 @@ const Icon = ({ name }: { name: string }) => {
     quiz: <><circle cx="10" cy="10" r="7" /><path d="M8.2 8a2 2 0 1 1 2.4 1.9c-.6.2-.6.8-.6 1.1M10 14h.01" /></>,
     wrong: <><path d="M5 3h9l2 2v12H5zM13 3v3h3" /><path d="m8 10 4 4m0-4-4 4" /></>,
     stats: <><path d="M4 17V9m6 8V4m6 13v-6" /></>,
+    settings: <><circle cx="10" cy="10" r="2.5" /><path d="M10 2.8v1.4m0 11.6v1.4M17.2 10h-1.4M4.2 10H2.8m12.3-5.1-1 1M5.9 14.1l-1 1m10.2 0-1-1M5.9 5.9l-1-1" /><circle cx="10" cy="10" r="6" /></>,
     close: <path d="m5 5 10 10m0-10L5 15" />,
     back: <path d="m12.5 4-6 6 6 6" />,
   };
@@ -107,7 +108,7 @@ function Header({ eyebrow, streakDays = 7 }: { eyebrow?: string; streakDays?: nu
   return <header className="app-header"><div><span>PERIODIC TABLE</span><h1>{eyebrow || '원소 암기'}</h1></div><div className="streak"><i /> <strong>{streakDays}</strong>일 연속</div></header>;
 }
 
-function Home({ onSelect, learned, todayComplete }: { onSelect: (e: ElementData) => void; learned: number; todayComplete: boolean }) {
+function Home({ learned, todayComplete, onNavigate }: { learned: number; todayComplete: boolean; onNavigate: (tab: string) => void }) {
   const week = ['월', '화', '수', '목', '금', '토', '일'];
   return (
     <>
@@ -125,15 +126,14 @@ function Home({ onSelect, learned, todayComplete }: { onSelect: (e: ElementData)
           <div className="progress-track"><span style={{ width: `${(learned / 118) * 100}%` }} /></div>
           <div className={`daily-goal ${todayComplete ? 'achieved' : ''}`}><span><b>{todayComplete ? '목표 달성' : '오늘의 목표'}</b><small>원소 10개 학습하기</small></span><strong>{todayComplete ? '완료' : `${learned - 21} / 10`}</strong></div>
         </section>
-        <section className="table-section">
-          <div className="section-heading"><div><h2>주기율표</h2><p>원소를 눌러 자세히 학습하세요</p></div><span>옆으로 밀기 →</span></div>
-          <PeriodicTable onSelect={onSelect} />
-          <div className="legend">
-            <span><i className="dot nonmetal" />비금속</span><span><i className="dot transition" />전이 금속</span>
-            <span><i className="dot noble" />비활성 기체</span><span><i className="dot lanthanide" />란타넘·악티늄족</span>
-          </div>
+        <section className="learning-path">
+          <div className="section-heading"><div><h2>오늘의 학습</h2><p>짧게 나누어 매일 이어가세요</p></div><span>3단계</span></div>
+          <div className="path-line" />
+          <button className="path-step completed" onClick={() => onNavigate('table')}><span className="path-node">✓</span><span><small>1단계 · 완료</small><strong>2주기 원소 살펴보기</strong><em>7개 원소</em></span><b>+10 XP</b></button>
+          <button className="path-step current" onClick={() => onNavigate('quiz')}><span className="path-node">2</span><span><small>2단계 · 지금 학습</small><strong>원소 기호 퀴즈</strong><em>약 3분</em></span><b>시작 →</b></button>
+          <button className="path-step" onClick={() => onNavigate('wrong')}><span className="path-node">3</span><span><small>3단계</small><strong>오늘의 오답 복습</strong><em>4개 원소</em></span><b>대기</b></button>
         </section>
-        <button className="continue-button"><span><small>이어서 학습</small><strong>2주기 원소 복습하기</strong></span><b>→</b></button>
+        <button className="continue-button" onClick={() => onNavigate('quiz')}><span><small>빠른 학습</small><strong>3분 퀴즈로 오늘 목표 채우기</strong></span><b>→</b></button>
       </main>
     </>
   );
@@ -201,7 +201,7 @@ function AnimatedNumber({ value }: { value: number }) {
 }
 
 function QuizResult({ score, total, onRestart, onReview }: { score: number; total: number; onRestart: () => void; onReview: () => void }) {
-  return <><Header eyebrow="퀴즈 결과" /><main className="result-main"><div className="result-mark"><span>학습 완료</span><strong><AnimatedNumber value={score} /><small> / {total}</small></strong><p>{score === total ? '완벽해요! 모든 원소를 정확히 기억했어요.' : '잘했어요! 틀린 원소만 한 번 더 복습해 보세요.'}</p></div><div className="xp-earned"><span>오늘의 학습</span><strong>+{score * 10} XP</strong></div><div className="result-rows"><div><span>맞힌 문제</span><strong className="correct">{score}</strong></div><div><span>틀린 문제</span><strong className="incorrect">{total - score}</strong></div></div><button className="primary-button" onClick={onRestart}>다시 풀기</button><button className="secondary-button" onClick={onReview}>오답 확인</button></main></>;
+  return <><Header eyebrow="퀴즈 결과" /><main className="result-main"><div className="result-mark"><span>학습 완료</span><strong><AnimatedNumber value={score} /><small> / {total}</small></strong><p>{score === total ? '완벽해요! 모든 원소를 정확히 기억했어요.' : '잘했어요! 틀린 원소만 한 번 더 복습해 보세요.'}</p></div><div className="xp-earned"><span>오늘의 학습</span><strong>+<AnimatedNumber value={score * 10} /> XP</strong></div><div className="result-rows"><div><span>맞힌 문제</span><strong className="correct">{score}</strong></div><div><span>틀린 문제</span><strong className="incorrect">{total - score}</strong></div></div><button className="primary-button" onClick={onRestart}>다시 풀기</button><button className="secondary-button" onClick={onReview}>오답 확인</button></main></>;
 }
 
 function WrongAnswers({ onSelect, wrong }: { onSelect: (e: ElementData) => void; wrong: ElementData[] }) {
@@ -213,6 +213,29 @@ function Stats() {
   return <><Header eyebrow="학습 통계" /><main><section className="stats-summary"><p>이번 주 학습</p><div><strong>24<small>개 원소</small></strong><span>지난주보다 6개 더 학습했어요</span></div></section><div className="stat-lines"><div><span>총 학습 원소</span><strong>48 <small>/ 118</small></strong></div><div><span>퀴즈 풀이 수</span><strong>12 <small>회</small></strong></div><div><span>평균 정답률</span><strong>82 <small>%</small></strong></div></div><section className="chart-section"><div className="section-line"><div><h2>최근 7일</h2><p>일별 학습한 문제 수</p></div><strong>46문제</strong></div><div className="bar-chart">{days.map((h, i) => <div key={i}><span style={{ height: `${h}%` }} className={i === 5 ? 'active' : ''} /><small>{['월','화','수','목','금','토','일'][i]}</small></div>)}</div></section><div className="recent"><h2>최근 학습</h2><div><span>오늘</span><p><b>2주기 원소 퀴즈</b><small>8 / 10 정답</small></p></div><div><span>어제</span><p><b>알칼리 금속 복습</b><small>5개 원소 학습</small></p></div></div></main></>;
 }
 
+function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
+  return <button className={`toggle ${checked ? 'on' : ''}`} role="switch" aria-checked={checked} onClick={onChange}><span /></button>;
+}
+
+function Settings() {
+  const [sound, setSound] = useState(true);
+  const [motion, setMotion] = useState(true);
+  const [reminder, setReminder] = useState(false);
+  return <><Header eyebrow="설정" /><main className="settings-main">
+    <section className="profile-panel"><div className="profile-atom"><span>8</span>O</div><div><small>LEVEL 4</small><h2>원소 탐험가</h2><p>다음 레벨까지 120 XP</p></div><b>280 XP</b></section>
+    <div className="settings-group"><h2>학습 설정</h2><div className="settings-panel">
+      <div className="setting-row"><span><strong>효과음</strong><small>정답과 완료 효과음을 재생해요</small></span><Toggle checked={sound} onChange={() => setSound(!sound)} /></div>
+      <div className="setting-row"><span><strong>학습 모션</strong><small>정답과 화면 전환 애니메이션</small></span><Toggle checked={motion} onChange={() => setMotion(!motion)} /></div>
+      <div className="setting-row"><span><strong>매일 학습 알림</strong><small>오후 7시에 학습을 알려드려요</small></span><Toggle checked={reminder} onChange={() => setReminder(!reminder)} /></div>
+    </div></div>
+    <div className="settings-group"><h2>퀴즈</h2><div className="settings-panel compact">
+      <button className="setting-link"><span><strong>하루 학습 목표</strong><small>원소 10개</small></span><b>›</b></button>
+      <button className="setting-link"><span><strong>퀴즈 난이도</strong><small>중학생 · 기본</small></span><b>›</b></button>
+    </div></div>
+    <div className="settings-group"><h2>앱 정보</h2><div className="settings-panel compact"><button className="setting-link"><span><strong>원소 암기</strong><small>버전 1.0.0</small></span><b>›</b></button></div></div>
+  </main></>;
+}
+
 function DetailSheet({ element, onClose }: { element: ElementData; onClose: () => void }) {
   const isHydrogen = element.number === 1;
   return <div className="sheet-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}><section className="detail-sheet"><div className="sheet-handle" /><button className="close-button" onClick={onClose}><Icon name="close" /></button><div className="element-hero"><span className={`hero-symbol ${element.category}`}><small>{element.number}</small>{element.symbol}</span><div><p>{categoryLabel[element.category]}</p><h2>{element.name}</h2><span>{isHydrogen ? 'Hydrogen' : element.english}</span></div></div><div className="fact-grid"><div><span>원자량</span><strong>{isHydrogen ? '1.008' : (element.number * 2.11).toFixed(2)}</strong></div><div><span>분류</span><strong>{categoryLabel[element.category]}</strong></div><div><span>주기</span><strong>{element.period}주기</strong></div><div><span>족</span><strong>{element.group ? `${element.group}족` : '-'}</strong></div><div><span>상태</span><strong>{isHydrogen ? '기체' : '고체'}</strong></div><div><span>원자번호</span><strong>{element.number}</strong></div></div><div className="easy-note"><b>쉽게 이해하기</b><p>{isHydrogen ? '수소는 우주에서 가장 많은 원소예요. 물을 이루는 성분이며, 아주 가볍고 불이 잘 붙는 기체입니다.' : `${element.name}은(는) 원자번호 ${element.number}번 원소예요. ${categoryLabel[element.category]}에 속하며, 주변의 물질을 이해하는 데 중요한 원소입니다.`}</p></div><button className="primary-button learned">암기했어요</button></section></div>;
@@ -221,6 +244,7 @@ function DetailSheet({ element, onClose }: { element: ElementData; onClose: () =
 const navItems = [
   { id: 'home', label: '홈', icon: 'home' }, { id: 'table', label: '주기율표', icon: 'table' },
   { id: 'quiz', label: '퀴즈', icon: 'quiz' }, { id: 'wrong', label: '오답', icon: 'wrong' }, { id: 'stats', label: '통계', icon: 'stats' },
+  { id: 'settings', label: '설정', icon: 'settings' },
 ];
 
 export default function App() {
@@ -230,9 +254,9 @@ export default function App() {
   const [todayComplete, setTodayComplete] = useState(false);
   const addWrong = (element: ElementData) => setWrong((current) => current.some((item) => item.number === element.number) ? current : [element, ...current]);
   const screens: Record<string, React.ReactNode> = {
-    home: <Home onSelect={setSelected} learned={todayComplete ? 31 : 24} todayComplete={todayComplete} />, table: <TableScreen onSelect={setSelected} />,
+    home: <Home learned={todayComplete ? 31 : 24} todayComplete={todayComplete} onNavigate={setTab} />, table: <TableScreen onSelect={setSelected} />,
     quiz: <Quiz onWrong={addWrong} onComplete={() => setTodayComplete(true)} onReview={() => setTab('wrong')} />,
-    wrong: <WrongAnswers onSelect={setSelected} wrong={wrong} />, stats: <Stats />,
+    wrong: <WrongAnswers onSelect={setSelected} wrong={wrong} />, stats: <Stats />, settings: <Settings />,
   };
-  return <div className="page-shell"><div className="mobile-app">{screens[tab]}<nav className="bottom-nav">{navItems.map((item) => <button key={item.id} className={tab === item.id ? 'active' : ''} onClick={() => setTab(item.id)}><Icon name={item.icon} /><span>{item.label}</span></button>)}</nav>{selected && <DetailSheet element={selected} onClose={() => setSelected(null)} />}</div></div>;
+  return <div className="page-shell"><div className="mobile-app"><div className="screen-view" key={tab}>{screens[tab]}</div><nav className="bottom-nav">{navItems.map((item) => <button key={item.id} className={tab === item.id ? 'active' : ''} onClick={() => setTab(item.id)}><Icon name={item.icon} /><span>{item.label}</span></button>)}</nav>{selected && <DetailSheet element={selected} onClose={() => setSelected(null)} />}</div></div>;
 }
