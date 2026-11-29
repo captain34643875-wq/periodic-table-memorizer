@@ -88,7 +88,7 @@ function Icon({ name }: { name: string }) {
   return <svg viewBox="0 0 20 20" aria-hidden="true">{paths[name]}</svg>;
 }
 function Header({ eyebrow, streakDays, xp }: { eyebrow?: string; streakDays?: number; xp?: number }) {
-  return <header className="app-header"><div><span>PERIODIC TABLE · MIDNIGHT VIOLET</span><h1>{eyebrow || "원소 암기"}</h1></div><div className="header-rewards">{xp !== undefined && <b className="xp-pill">✦ {xp} XP</b>}{streakDays !== undefined && <div className="streak"><i /> <strong>{streakDays}</strong>일 연속</div>}</div></header>;
+  return <header className="app-header"><div><span>PERIODIC TABLE · MIDNIGHT GRAPHITE</span><h1>{eyebrow || "원소 암기"}</h1></div><div className="header-rewards">{xp !== undefined && <b className="xp-pill">✦ {xp} XP</b>}{streakDays !== undefined && <div className="streak"><i /> <strong>{streakDays}</strong>일 연속</div>}</div></header>;
 }
 function ElementCell({ element, onClick, learned }: { element: ElementData; onClick: (e: ElementData) => void; learned: boolean }) {
   return <button aria-label={`${element.number}번 ${element.name}`} className={`element-cell ${element.category} ${learned ? "learned-cell" : ""}`} onClick={() => onClick(element)}><span className="atomic-no">{element.number}</span><strong>{element.symbol}</strong><span className="element-name">{element.name}</span></button>;
