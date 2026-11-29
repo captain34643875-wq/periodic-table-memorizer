@@ -2553,3 +2553,13 @@ html[data-theme="light"] .streak-panel, html[data-theme="light"] .progress-secti
   box-shadow: 0 18px 40px rgba(15,23,42,.09), inset 0 1px rgba(255,255,255,.9) !important;
 }
 html[data-theme="light"] .bottom-nav { background: rgba(255,255,255,.72) !important; border-color: rgba(15,23,42,.14) !important; }
+
+/* Softer neutral background for reduced eye strain. */
+html[data-theme="dark"] body, html[data-theme="dark"] .page-shell, html[data-theme="dark"] .mobile-app {
+  background: #121212;
+}
+html[data-theme="dark"] .mobile-app { box-shadow: 0 0 90px rgba(0,0,0,.52); }
+html[data-theme="dark"] .path-node { box-shadow: 0 0 0 6px #121212; }
+html[data-theme="dark"] .path-step.current .path-node { box-shadow: 0 0 0 6px #121212; }
+html[data-theme="dark"] .path-step.completed .path-node { box-shadow: 0 0 0 6px #121212; }
+html[data-theme="dark"] .path-step.locked .path-node { box-shadow: 0 0 0 6px #121212; }
