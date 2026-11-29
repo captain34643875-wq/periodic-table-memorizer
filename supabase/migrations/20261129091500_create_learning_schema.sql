@@ -14,8 +14,8 @@ create table if not exists public.profiles (
   nickname text not null unique check (length(trim(nickname)) between 1 and 50),
   avatar_url text,
   public_leaderboard boolean not null default true,
-  created_at timestamptz not null default timezone('utc', now()),
-  updated_at timestamptz not null default timezone('utc', now())
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 
 create table if not exists public.user_progress (
@@ -24,7 +24,7 @@ create table if not exists public.user_progress (
   status text not null default 'new' check (status in ('new', 'learning', 'mastered', 'review')),
   correct_count integer not null default 0 check (correct_count >= 0),
   incorrect_count integer not null default 0 check (incorrect_count >= 0),
-  updated_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default now(),
   primary key (user_id, element_atomic_number)
 );
 
@@ -42,7 +42,7 @@ create table if not exists public.study_sessions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
   mode text not null check (length(trim(mode)) > 0),
-  started_at timestamptz not null default timezone('utc', now()),
+  started_at timestamptz not null default now(),
   completed_at timestamptz,
   question_count integer not null default 0 check (question_count >= 0),
   correct_count integer not null default 0 check (correct_count >= 0 and correct_count <= question_count),
@@ -56,7 +56,7 @@ create table if not exists public.xp_transactions (
   amount integer not null check (amount > 0),
   reason text not null check (length(trim(reason)) > 0),
   session_id uuid references public.study_sessions (id) on delete set null,
-  created_at timestamptz not null default timezone('utc', now())
+  created_at timestamptz not null default now()
 );
 
 comment on table public.profiles is 'Private user profile metadata; auth.users email and other sensitive fields are never exposed here.';
@@ -72,7 +72,7 @@ language plpgsql
 set search_path = pg_catalog
 as $$
 begin
-  new.updated_at = timezone('utc', now());
+  new.updated_at = now();
   return new;
 end;
 $$;
