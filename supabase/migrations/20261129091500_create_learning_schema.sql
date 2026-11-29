@@ -221,6 +221,12 @@ grant update (mode, completed_at, question_count, correct_count)
   on table public.study_sessions to authenticated;
 grant select on table public.xp_transactions to authenticated;
 
+-- Trusted server-side code (for example, an Edge Function) may validate and
+-- write XP. This role is never used by the browser client.
+grant select, insert, update, delete on table public.profiles,
+  public.user_progress, public.daily_activity, public.study_sessions,
+  public.xp_transactions to service_role;
+
 -- Anonymous clients cannot access authenticated user data.
 revoke all on table public.profiles, public.user_progress, public.daily_activity,
   public.study_sessions, public.xp_transactions from anon;
