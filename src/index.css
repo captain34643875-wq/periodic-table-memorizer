@@ -520,7 +520,7 @@ h2 {
 }
 .series-row {
   display: grid;
-  grid-template-columns: 87px repeat(14, 42px);
+  grid-template-columns: 87px repeat(15, 42px);
   gap: 3px;
   margin-top: 5px;
 }
@@ -2165,3 +2165,43 @@ html[data-theme="light"] .profile-atom span { color: #185ABD; }
 html[data-theme="light"] .setting-row span small,
 html[data-theme="light"] .setting-link span small,
 html[data-theme="light"] .source-note { color: #667085; }
+
+/* Group-based glass accents: muted scientific hues keep each column distinct without turning the table into a rainbow. */
+.group-1 { --cat: #7EA7FF; }
+.group-2 { --cat: #71C7B2; }
+.group-3 { --cat: #94A8C8; }
+.group-4 { --cat: #D19A78; }
+.group-5 { --cat: #D7B66E; }
+.group-6 { --cat: #91B8A0; }
+.group-7 { --cat: #7AB8C8; }
+.group-8 { --cat: #8FA7D8; }
+.group-9 { --cat: #A1A8C0; }
+.group-10 { --cat: #BE9FAD; }
+.group-11 { --cat: #D18F86; }
+.group-12 { --cat: #C5A873; }
+.group-13 { --cat: #8BB9B5; }
+.group-14 { --cat: #8CAAD2; }
+.group-15 { --cat: #9FAABD; }
+.group-16 { --cat: #B29EAE; }
+.group-17 { --cat: #D08D9B; }
+.group-18 { --cat: #A3AEBF; }
+.group-f { --cat: #8298B8; }
+
+.element-cell {
+  background: color-mix(in srgb, var(--cat) 10%, rgba(255,255,255,.045));
+  border-color: color-mix(in srgb, var(--cat) 42%, rgba(255,255,255,.14));
+  box-shadow: inset 0 1px rgba(255,255,255,.09), 0 4px 10px rgba(0,0,0,.2), 0 0 12px color-mix(in srgb, var(--cat) 8%, transparent);
+}
+.element-cell .atomic-no { color: color-mix(in srgb, var(--cat) 78%, #D8DEE8); }
+.element-cell .element-name { color: color-mix(in srgb, var(--cat) 42%, var(--muted)); }
+.element-cell:active { background: color-mix(in srgb, var(--cat) 20%, rgba(255,255,255,.08)); border-color: color-mix(in srgb, var(--cat) 68%, rgba(255,255,255,.22)); }
+
+/* The numbered learning cards stand on their own; no connector line between them. */
+.path-line { display: none; }
+
+html[data-theme="light"] .element-cell {
+  background: color-mix(in srgb, var(--cat) 11%, rgba(255,255,255,.86));
+  border-color: color-mix(in srgb, var(--cat) 46%, rgba(15,23,42,.14));
+}
+html[data-theme="light"] .element-cell .atomic-no { color: color-mix(in srgb, var(--cat) 72%, #344054); }
+html[data-theme="light"] .element-cell .element-name { color: color-mix(in srgb, var(--cat) 35%, #667085); }
