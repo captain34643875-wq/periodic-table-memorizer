@@ -1817,7 +1817,7 @@ body, .page-shell { background: #171725; }
   .mobile-app { min-height: 100vh; }
   main { padding-left: 36px; padding-right: 36px; }
   .app-header { padding-left: 36px; padding-right: 36px; }
-  .bottom-nav { width: min(calc(100% - 48px), 640px); }
+  .bottom-nav { width: min(calc(100% - 20px), 410px); }
 }
 
 /* Mobile periodic-table layout: keep the app narrow and make the wide table intentionally scrollable. */
