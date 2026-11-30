@@ -3547,3 +3547,125 @@ html[data-theme="system"] .auth-social-button.apple b { color: #fff; background:
   .auth-social-button { min-height: 44px; padding-inline: 6px; }
   .auth-social-button b { width: 18px; height: 18px; }
 }
+
+/* Element card learning mode: mobile-first, touch-friendly Liquid Glass surface. */
+.flashcard-screen { padding: 8px 0 132px; }
+.flashcard-topline { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--muted); font-size: 11px; }
+.flashcard-topline > span { color: var(--text); font-weight: 700; }
+.flashcard-topline > b { color: var(--brand); font-size: 10px; text-align: right; }
+.flashcard-progress { height: 7px; margin: 12px 0 18px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.09); }
+.flashcard-progress i { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width .3s ease; }
+.flashcard-guide { min-height: 18px; margin: 0 0 10px; color: var(--muted); font-size: 11px; text-align: center; }
+.flashcard { display: block; width: 100%; min-height: 390px; padding: 0; border: 0; background: transparent; color: inherit; perspective: 1200px; text-align: left; }
+.flashcard-inner { position: relative; display: block; width: 100%; min-height: 390px; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.75,.25,1); }
+.flashcard.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 26px 20px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045)); box-shadow: inset 0 1px rgba(255,255,255,.2), 0 22px 45px rgba(0,0,0,.18); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flashcard-face::before { content: ""; position: absolute; top: 0; left: 14%; right: 14%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); }
+.flashcard-face > small { color: var(--muted); font-size: 11px; }
+.flashcard-front > strong { margin: 18px 0 5px; color: var(--text); font-size: clamp(76px, 22vw, 112px); line-height: .9; letter-spacing: -.08em; }
+.flashcard-front > b { color: var(--text); font-size: 22px; }
+.flashcard-front > em { margin-top: 10px; color: var(--muted); font-size: 13px; font-style: normal; }
+.flashcard-face > i { position: absolute; bottom: 22px; color: var(--muted); font-size: 10px; font-style: normal; }
+.flashcard-back { transform: rotateY(180deg); align-items: stretch; }
+.flashcard-back > strong { margin-top: 10px; color: var(--text); font-size: 27px; text-align: center; }
+.flashcard-back > b { margin-top: 6px; color: var(--brand); font-size: 14px; text-align: center; }
+.flashcard-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 28px; }
+.flashcard-facts span { display: flex; min-height: 62px; flex-direction: column; justify-content: center; padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.045); }
+.flashcard-facts small { color: var(--muted); font-size: 10px; }
+.flashcard-facts b { margin-top: 5px; color: var(--text); font-size: 13px; overflow-wrap: anywhere; }
+.flashcard-actions { display: grid; grid-template-columns: .8fr 1.25fr .8fr; gap: 8px; margin-top: 14px; }
+.flashcard-actions button { min-height: 48px; }
+.learned-toggle { border: 1px solid var(--line); border-radius: 13px; background: var(--text); color: var(--bg); font-size: 11px; font-weight: 800; }
+.learned-toggle.done { background: rgba(70, 210, 145, .16); border-color: rgba(70, 210, 145, .45); color: #7ce3b2; }
+.flashcard-note { display: flex; gap: 9px; align-items: flex-start; margin-top: 16px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.035); }
+.flashcard-note span { color: var(--brand); }
+.flashcard-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.flashcard-launch { display: flex; width: 100%; min-height: 72px; align-items: center; gap: 12px; margin: 0 0 14px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); color: var(--text); text-align: left; box-shadow: inset 0 1px rgba(255,255,255,.12); }
+.flashcard-launch:active { transform: scale(.985); }
+.flashcard-launch-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: rgba(49,130,246,.16); color: var(--brand); font-size: 20px; }
+.flashcard-launch span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.flashcard-launch strong { font-size: 13px; }
+.flashcard-launch small { color: var(--muted); font-size: 10px; line-height: 1.35; }
+.flashcard-launch > b { color: var(--brand); font-size: 18px; }
+@media (max-width: 360px) { .flashcard, .flashcard-inner { min-height: 350px; } .flashcard-face { padding-inline: 14px; } .flashcard-facts { gap: 7px; } .flashcard-facts span { padding: 9px; } .flashcard-actions { gap: 5px; } .flashcard-actions button { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { .flashcard-inner, .flashcard-progress i { transition: none; } .flashcard-launch:active { transform: none; } }
+.difficulty-grid { margin: 16px 0 18px; }
+.difficulty-grid > span { display: block; margin-bottom: 8px; color: var(--muted); font-size: 10px; font-weight: 700; }
+.difficulty-grid > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.difficulty-grid button { min-height: 42px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.045); color: var(--muted); font-size: 11px; }
+.difficulty-grid button.active { border-color: var(--text); background: rgba(255,255,255,.12); color: var(--text); font-weight: 800; }
+
+
+/* Mobile stability pass: viewport-aware spacing only; existing visual system is preserved. */
+html,
+body {
+  overflow-x: hidden;
+}
+.page-shell,
+.mobile-app {
+  min-height: 100dvh;
+}
+.mobile-app {
+  padding-bottom: calc(102px + env(safe-area-inset-bottom));
+}
+.screen-view {
+  min-height: calc(100dvh - 102px);
+}
+.mobile-app main {
+  padding-bottom: calc(126px + env(safe-area-inset-bottom));
+}
+.bottom-nav {
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+.bottom-nav button {
+  min-height: 48px;
+}
+.auth-loading,
+.auth-screen {
+  min-height: 100dvh;
+}
+.auth-screen {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  overscroll-behavior-y: contain;
+}
+.auth-layout-stack,
+.auth-layout-focused {
+  min-height: calc(100dvh - clamp(40px, 10vw, 124px));
+}
+.auth-field input,
+.auth-primary {
+  min-height: 50px;
+}
+@media (max-width: 760px) {
+  .auth-layout-stack {
+    min-height: auto;
+  }
+  .auth-layout-stack.auth-layout-focused {
+    min-height: calc(100dvh - 44px);
+  }
+  .auth-screen-form {
+    padding-bottom: 12px;
+    scroll-padding-bottom: 24px;
+  }
+  .input-answer input {
+    min-width: 0;
+    min-height: 50px;
+  }
+}
+@media (max-width: 360px) {
+  .mobile-app main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .bottom-nav {
+    width: calc(100% - 14px);
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .bottom-nav button {
+    min-height: 48px;
+    font-size: 7px;
+  }
+}
