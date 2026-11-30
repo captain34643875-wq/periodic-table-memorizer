@@ -51,6 +51,18 @@ export function AuthScreen({
     if (recovery) setMode("reset");
   }, [recovery]);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const callbackError = params.get("error_description") || params.get("error");
+    if (!callbackError) return;
+    setError(en ? "Social sign-in was cancelled or failed. Please try again." : "소셜 로그인이 취소되었거나 실패했어요. 다시 시도해 주세요.");
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete("error");
+    cleanUrl.searchParams.delete("error_description");
+    cleanUrl.searchParams.delete("error_code");
+    window.history.replaceState({}, document.title, `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+  }, [en]);
+
   const clearMessages = () => {
     setError("");
     setNotice("");

@@ -58,11 +58,15 @@ export async function signInWithEmail(email: string, password: string): Promise<
 
 export type OAuthProvider = "google" | "apple" | "kakao" | "azure" | "github";
 
+function getAuthRedirectUrl(): string {
+  return new URL("/", window.location.origin).toString();
+}
+
 export async function signInWithOAuth(provider: OAuthProvider): Promise<void> {
   const client = requireClient();
   const { error } = await client.auth.signInWithOAuth({
     provider,
-    options: { redirectTo: window.location.origin },
+    options: { redirectTo: getAuthRedirectUrl() },
   });
   if (error) throw error;
 }
@@ -70,7 +74,7 @@ export async function signInWithOAuth(provider: OAuthProvider): Promise<void> {
 export async function resetPasswordForEmail(email: string): Promise<void> {
   const client = requireClient();
   const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin,
+    redirectTo: getAuthRedirectUrl(),
   });
   if (error) throw error;
 }
