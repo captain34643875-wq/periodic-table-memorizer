@@ -1409,6 +1409,29 @@ h2 {
   line-height: 1.65;
   margin-top: 5px;
 }
+.detail-section {
+  border-bottom: 1px solid #2b323b;
+  padding: 16px 0 2px;
+}
+.detail-section h3 {
+  color: #c9cdd1;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.detail-fact-grid {
+  border-bottom: 0;
+  padding-bottom: 11px;
+}
+.detail-source-note a {
+  color: #b7c1ca;
+  display: block;
+  font-size: 10px;
+  line-height: 1.55;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
 .learned {
   height: 48px;
   min-height: 48px;
