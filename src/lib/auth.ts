@@ -91,6 +91,32 @@ export async function signOut(): Promise<void> {
   if (error) throw error;
 }
 
+export class DeleteAccountUnavailableError extends Error {
+  constructor() {
+    super("The delete_account function is not installed in the database.");
+    this.name = "DeleteAccountUnavailableError";
+  }
+}
+
+export function isDeleteAccountUnavailable(error: unknown): boolean {
+  return error instanceof DeleteAccountUnavailableError;
+}
+
+export async function deleteAccount(): Promise<void> {
+  const client = requireClient();
+  const { error } = await client.rpc("delete_account");
+  if (error) {
+    const code = (error as { code?: string }).code ?? "";
+    const missingFunction =
+      code === "PGRST202" ||
+      code === "42883" ||
+      /could not find the function|function .* does not exist|schema cache/i.test(error.message);
+    if (missingFunction) throw new DeleteAccountUnavailableError();
+    throw error;
+  }
+  await client.auth.signOut();
+}
+
 export async function ensureProfile(user: User, nickname?: string): Promise<Profile | null> {
   const client = requireClient();
   const { data: existing, error: readError } = await client

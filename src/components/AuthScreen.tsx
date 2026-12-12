@@ -10,6 +10,7 @@ import {
   type Profile,
   updatePassword,
 } from "../lib/auth";
+import { isSupabaseConfigured } from "../lib/supabase";
 
 type AuthMode = "signin" | "signup" | "forgot" | "reset";
 type OAuthProvider = "google" | "apple" | "kakao" | "azure" | "github";
@@ -28,12 +29,16 @@ export function AuthScreen({
   recovery = false,
   onProfile,
   onRecoveryComplete,
+  onClose,
+  onGuest,
 }: {
   language: "ko" | "en";
   session: Session | null;
   recovery?: boolean;
   onProfile: (profile: Profile | null) => void;
   onRecoveryComplete?: () => void;
+  onClose?: () => void;
+  onGuest?: () => void;
 }) {
   const en = language === "en";
   const [mode, setMode] = useState<AuthMode>(recovery ? "reset" : "signin");
@@ -202,6 +207,7 @@ export function AuthScreen({
   return (
     <div className="auth-screen">
       <div className="auth-orbit orbit-one" /><div className="auth-orbit orbit-two" /><div className="auth-orbit orbit-three" />
+      {onClose && <button type="button" className="auth-close" onClick={onClose}>← {en ? "Back" : "뒤로"}</button>}
       <main className={`auth-layout auth-layout-stack ${isRecovery || isForgot ? "auth-layout-focused" : ""}`}>
         {!isRecovery && !isForgot && <section className="auth-intro">
           <AuthBrand en={en} />
@@ -209,6 +215,7 @@ export function AuthScreen({
           <div className="auth-proof-row"><span><b>118</b>{en ? " elements" : "개 원소"}</span><span><b>3</b>{en ? " question types" : "가지 문제 유형"}</span><span><b>∞</b>{en ? " review" : "번 복습"}</span></div>
         </section>}
         <section className="auth-glass auth-form-glass">
+          {!isSupabaseConfigured && <p className="auth-screen-feedback error">{en ? "Sign-in is not connected yet. Add the Supabase keys to turn it on." : "로그인 기능이 아직 연결되지 않았어요. Supabase 키를 넣으면 켜져요."}</p>}
           <div className="auth-form-topline"><div><span className="auth-eyebrow">{eyebrow}</span><h2>{title}</h2></div><span className="auth-secure-dot" aria-label={en ? "Secure connection" : "안전한 연결"}>●</span></div>
           {isForgot || isRecovery ? <p className="auth-form-description">{isRecovery ? (en ? "Choose a strong password for your Periodic Table account." : "주기율표 암기 계정에서 사용할 새 비밀번호를 정해 주세요.") : (en ? "Enter your email and we’ll send a secure reset link." : "이메일을 입력하면 안전한 재설정 링크를 보내 드려요.")}</p> : <div className="auth-tabs" role="tablist" aria-label={en ? "Authentication mode" : "인증 방식"}><button type="button" className={mode === "signin" ? "active" : ""} onClick={() => switchMode("signin")}>{en ? "Sign in" : "로그인"}</button><button type="button" className={mode === "signup" ? "active" : ""} onClick={() => switchMode("signup")}>{en ? "Sign up" : "회원가입"}</button></div>}
           <form className="auth-screen-form" onSubmit={submit}>
@@ -221,7 +228,7 @@ export function AuthScreen({
           </form>
           {isForgot && <button className="auth-back-link" type="button" onClick={() => switchMode("signin")}>← {en ? "Back to sign in" : "로그인으로 돌아가기"}</button>}
           {isRecovery && <p className="auth-form-description auth-recovery-note">{en ? "This page opened from your secure email link." : "이 화면은 이메일의 안전한 재설정 링크로 열렸어요."}</p>}
-          {!isRecovery && !isForgot && <><button className="auth-forgot" type="button" onClick={() => switchMode("forgot")} disabled={busy}>{en ? "Forgot your password?" : "비밀번호를 잊으셨나요?"}</button><div className="auth-divider"><span>{en ? "or continue with" : "또는 소셜 계정으로 계속"}</span></div><div className="auth-social-row">{SOCIAL_PROVIDERS.map(({ provider, label, mark, className }) => <button key={provider} className={`auth-social-button ${className}`} type="button" onClick={() => void socialLogin(provider)} disabled={busy} aria-label={`${en ? "Continue with" : ""} ${label}`}><b aria-hidden="true">{mark}</b><span>{label}</span></button>)}</div><p className="auth-footnote">{en ? "Your password is handled by Supabase Auth. We never store it in the app." : "비밀번호는 Supabase Auth가 안전하게 처리하며 앱 데이터베이스에 저장하지 않아요."}</p></>}
+          {!isRecovery && !isForgot && <><button className="auth-forgot" type="button" onClick={() => switchMode("forgot")} disabled={busy}>{en ? "Forgot your password?" : "비밀번호를 잊으셨나요?"}</button><div className="auth-divider"><span>{en ? "or continue with" : "또는 소셜 계정으로 계속"}</span></div><div className="auth-social-row">{SOCIAL_PROVIDERS.map(({ provider, label, mark, className }) => <button key={provider} className={`auth-social-button ${className}`} type="button" onClick={() => void socialLogin(provider)} disabled={busy} aria-label={`${en ? "Continue with" : ""} ${label}`}><b aria-hidden="true">{mark}</b><span>{label}</span></button>)}</div><p className="auth-footnote">{en ? "Your password is handled by Supabase Auth. We never store it in the app." : "비밀번호는 Supabase Auth가 안전하게 처리하며 앱 데이터베이스에 저장하지 않아요."}</p>{onGuest && <button className="auth-guest" type="button" onClick={onGuest} disabled={busy}>{en ? "Continue without an account" : "로그인 없이 시작하기"}</button>}</>}
           {error && <AuthFeedback tone="error">{error}</AuthFeedback>}{notice && <AuthFeedback tone="success">{notice}</AuthFeedback>}
         </section>
       </main>
