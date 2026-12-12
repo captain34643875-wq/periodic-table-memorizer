@@ -91,6 +91,13 @@ export async function signOut(): Promise<void> {
   if (error) throw error;
 }
 
+export async function deleteAccount(): Promise<void> {
+  const client = requireClient();
+  const { error } = await client.rpc("delete_account");
+  if (error) throw error;
+  await client.auth.signOut();
+}
+
 export async function ensureProfile(user: User, nickname?: string): Promise<Profile | null> {
   const client = requireClient();
   const { data: existing, error: readError } = await client
