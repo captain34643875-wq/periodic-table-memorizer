@@ -1,5 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap");
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ==========================================================================
    Periodic Table Memorizer — one flat, monochrome design system.
@@ -101,7 +108,7 @@ html[data-font-size="large"] .auth-screen { --text-scale: 1.08; }
 /* 2. Base ---------------------------------------------------------------- */
 @layer base {
   :root {
-    font-family: "Noto Sans KR", -apple-system, "Segoe UI", sans-serif;
+    font-family: "Pretendard", -apple-system, "Segoe UI", sans-serif;
     background: var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
