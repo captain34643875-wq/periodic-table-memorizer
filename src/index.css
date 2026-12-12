@@ -318,6 +318,33 @@ html[data-theme="light"] .bottom-nav { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08
   border: 1px solid var(--line-2);
 }
 .secondary-button:active { transform: translateY(2px); }
+
+.account-panel {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.account-panel .primary-button,
+.account-panel .secondary-button,
+.account-panel .danger-button {
+  margin-top: 0;
+}
+
+.danger-button {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: var(--f-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.danger-button:active { transform: translateY(2px); color: var(--ink); }
+.danger-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .muted-copy { color: var(--ink-2); font-size: var(--f-sm); }
 
 .toggle {
