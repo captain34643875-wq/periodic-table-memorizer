@@ -30,6 +30,7 @@ export function AuthScreen({
   onProfile,
   onRecoveryComplete,
   onClose,
+  onGuest,
 }: {
   language: "ko" | "en";
   session: Session | null;
@@ -37,6 +38,7 @@ export function AuthScreen({
   onProfile: (profile: Profile | null) => void;
   onRecoveryComplete?: () => void;
   onClose?: () => void;
+  onGuest?: () => void;
 }) {
   const en = language === "en";
   const [mode, setMode] = useState<AuthMode>(recovery ? "reset" : "signin");
@@ -226,7 +228,7 @@ export function AuthScreen({
           </form>
           {isForgot && <button className="auth-back-link" type="button" onClick={() => switchMode("signin")}>← {en ? "Back to sign in" : "로그인으로 돌아가기"}</button>}
           {isRecovery && <p className="auth-form-description auth-recovery-note">{en ? "This page opened from your secure email link." : "이 화면은 이메일의 안전한 재설정 링크로 열렸어요."}</p>}
-          {!isRecovery && !isForgot && <><button className="auth-forgot" type="button" onClick={() => switchMode("forgot")} disabled={busy}>{en ? "Forgot your password?" : "비밀번호를 잊으셨나요?"}</button><div className="auth-divider"><span>{en ? "or continue with" : "또는 소셜 계정으로 계속"}</span></div><div className="auth-social-row">{SOCIAL_PROVIDERS.map(({ provider, label, mark, className }) => <button key={provider} className={`auth-social-button ${className}`} type="button" onClick={() => void socialLogin(provider)} disabled={busy} aria-label={`${en ? "Continue with" : ""} ${label}`}><b aria-hidden="true">{mark}</b><span>{label}</span></button>)}</div><p className="auth-footnote">{en ? "Your password is handled by Supabase Auth. We never store it in the app." : "비밀번호는 Supabase Auth가 안전하게 처리하며 앱 데이터베이스에 저장하지 않아요."}</p></>}
+          {!isRecovery && !isForgot && <><button className="auth-forgot" type="button" onClick={() => switchMode("forgot")} disabled={busy}>{en ? "Forgot your password?" : "비밀번호를 잊으셨나요?"}</button><div className="auth-divider"><span>{en ? "or continue with" : "또는 소셜 계정으로 계속"}</span></div><div className="auth-social-row">{SOCIAL_PROVIDERS.map(({ provider, label, mark, className }) => <button key={provider} className={`auth-social-button ${className}`} type="button" onClick={() => void socialLogin(provider)} disabled={busy} aria-label={`${en ? "Continue with" : ""} ${label}`}><b aria-hidden="true">{mark}</b><span>{label}</span></button>)}</div><p className="auth-footnote">{en ? "Your password is handled by Supabase Auth. We never store it in the app." : "비밀번호는 Supabase Auth가 안전하게 처리하며 앱 데이터베이스에 저장하지 않아요."}</p>{onGuest && <button className="auth-guest" type="button" onClick={onGuest} disabled={busy}>{en ? "Continue without an account" : "로그인 없이 시작하기"}</button>}</>}
           {error && <AuthFeedback tone="error">{error}</AuthFeedback>}{notice && <AuthFeedback tone="success">{notice}</AuthFeedback>}
         </section>
       </main>

@@ -345,6 +345,22 @@ html[data-theme="light"] .bottom-nav { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08
 
 .danger-button:active { transform: translateY(2px); color: var(--ink); }
 .danger-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.auth-guest {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--f-sm);
+  font-weight: 600;
+}
+
+.auth-guest:active { transform: translateY(2px); color: var(--ink); }
+.auth-guest:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.auth-guest:disabled { opacity: 0.5; }
 .muted-copy { color: var(--ink-2); font-size: var(--f-sm); }
 
 .toggle {
