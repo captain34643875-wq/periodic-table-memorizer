@@ -27,6 +27,9 @@ html[data-theme="system"] {
   --line: #2a2a2a;
   --line-2: #414141;
   --nav: #1c1c1c;
+  --nav-grad: linear-gradient(180deg, #262626 0%, #171717 100%);
+  --nav-border: #3a3a3a;
+  --nav-shadow: 0 10px 0 -4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   --ink: #f7f7f7;
   --ink-2: #a6a6a6;
   --ink-3: #707070;
@@ -57,6 +60,9 @@ html[data-theme="light"] {
   --inverse: #0a0a0a;
   --on-inverse: #ffffff;
   --nav: #ffffff;
+  --nav-grad: linear-gradient(180deg, #ffffff 0%, #f1f1f1 100%);
+  --nav-border: #e3e3e3;
+  --nav-shadow: 0 8px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 #ffffff;
 }
 
 @media (prefers-color-scheme: light) {
@@ -73,6 +79,9 @@ html[data-theme="light"] {
     --ink-3: #8a8a8a;
     --inverse: #0a0a0a;
     --on-inverse: #ffffff;
+    --nav-grad: linear-gradient(180deg, #ffffff 0%, #f1f1f1 100%);
+    --nav-border: #e3e3e3;
+    --nav-shadow: 0 8px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 #ffffff;
   }
 }
 
@@ -244,13 +253,12 @@ main {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 2px;
-  padding: 5px;
-  border: 1px solid var(--line-2);
-  border-radius: 18px;
-  background: var(--nav);
-  box-shadow: 0 10px 0 -4px rgba(0, 0, 0, 0.55);
+  padding: 5px 12px;
+  border: 1px solid var(--nav-border);
+  border-radius: 999px;
+  background: var(--nav-grad);
+  box-shadow: var(--nav-shadow);
 }
-html[data-theme="light"] .bottom-nav { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); }
 .bottom-nav button {
   display: flex;
   flex-direction: column;
@@ -1089,14 +1097,51 @@ html[data-theme="light"] .sheet-backdrop { background: rgba(0, 0, 0, 0.5); }
 .flashcard-front b { font-size: var(--f-xl); font-weight: 800; }
 .flashcard-front em { color: var(--ink-2); font-size: var(--f-sm); font-style: normal; }
 .flashcard-front i { margin-top: 14px; color: var(--ink-3); font-size: var(--f-xs); font-style: normal; }
+/* The card front takes the colour of its element group as a dark gradient. */
+.flashcard.nonmetal { --cat: #7fa8c9; }
+.flashcard.noble { --cat: #b08ad0; }
+.flashcard.alkali { --cat: #d98f66; }
+.flashcard.alkaline { --cat: #c9b46a; }
+.flashcard.metalloid { --cat: #6cb79c; }
+.flashcard.halogen { --cat: #6ba6dd; }
+.flashcard.metal { --cat: #9aa7b4; }
+.flashcard.transition { --cat: #8d9bc4; }
+.flashcard.lanthanide { --cat: #cc8fae; }
+.flashcard.actinide { --cat: #a08fc9; }
+.flashcard-front {
+  color: #f7f7f7;
+  border-color: color-mix(in oklab, var(--cat) 42%, #1b1b1b);
+  background:
+    radial-gradient(130% 110% at 12% 0%, color-mix(in oklab, var(--cat) 30%, transparent) 0%, transparent 62%),
+    linear-gradient(160deg, color-mix(in oklab, var(--cat) 20%, #11161d) 0%, #0a0d12 100%);
+}
+.flashcard-front strong, .flashcard-front b { color: #ffffff; }
+.flashcard-front small, .flashcard-front i { color: rgba(255, 255, 255, 0.55); }
+.flashcard-front em { color: rgba(255, 255, 255, 0.72); }
 .flashcard-back strong { margin-top: 4px; font-size: calc(26px * var(--text-scale)); letter-spacing: -0.03em; }
 .flashcard-back b { color: var(--ink-2); font-size: var(--f-sm); }
 .flashcard-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .flashcard-facts span { display: block; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
 .flashcard-facts small { display: block; font-size: calc(10px * var(--text-scale)); }
 .flashcard-facts b { display: block; margin-top: 3px; font-size: var(--f-sm); color: var(--ink); }
+/* The back uses the same group colour on a darker, quieter base. */
+.flashcard-back {
+  color: #f7f7f7;
+  border-color: color-mix(in oklab, var(--cat) 34%, #1b1b1b);
+  background:
+    radial-gradient(120% 100% at 88% 0%, color-mix(in oklab, var(--cat) 22%, transparent) 0%, transparent 60%),
+    linear-gradient(160deg, color-mix(in oklab, var(--cat) 14%, #0d1218) 0%, #080b10 100%);
+}
+.flashcard-back strong, .flashcard-back b { color: #ffffff; }
+.flashcard-back small, .flashcard-back > i { color: rgba(255, 255, 255, 0.55); }
+.flashcard-back .flashcard-facts span {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+.flashcard-back .flashcard-facts small { color: rgba(255, 255, 255, 0.55); }
+.flashcard-back .flashcard-facts b { color: #ffffff; }
 .flashcard-note { margin-top: 4px; color: var(--ink-2); font-size: var(--f-xs); line-height: 1.5; }
-.flashcard-actions { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.flashcard-actions { display: flex; align-items: center; gap: 8px; margin-top: 26px; }
 .flashcard-actions button {
   flex: 1;
   min-height: 50px;
