@@ -63,6 +63,20 @@ export const periodMnemonics: PeriodMnemonic[] = [
   { period: "악티늄족", periodEn: "Actinides", ko: "악토프우넵플아큐버캘아페몰노로", symbols: "Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr" },
 ];
 
+// 족별 두음 암기 문장. 각 원소 이름의 첫 글자를 이어 붙였고, symbols로 기호 버튼을 만든다.
+export type MnemonicLine = { key: string; label: string; labelEn: string; phrase: string; symbols: string[] };
+
+export const groupMnemonics: MnemonicLine[] = [
+  { key: "g1", label: "1족", labelEn: "Group 1", phrase: "수리나칼루세프", symbols: ["H", "Li", "Na", "K", "Rb", "Cs", "Fr"] },
+  { key: "g2", label: "2족", labelEn: "Group 2", phrase: "베마칼스바라", symbols: ["Be", "Mg", "Ca", "Sr", "Ba", "Ra"] },
+  { key: "g13", label: "13족", labelEn: "Group 13", phrase: "붕알갈인타", symbols: ["B", "Al", "Ga", "In", "Tl"] },
+  { key: "g14", label: "14족", labelEn: "Group 14", phrase: "탄규게주납", symbols: ["C", "Si", "Ge", "Sn", "Pb"] },
+  { key: "g15", label: "15족", labelEn: "Group 15", phrase: "질인비안비스", symbols: ["N", "P", "As", "Sb", "Bi"] },
+  { key: "g16", label: "16족", labelEn: "Group 16", phrase: "산황셀텔폴", symbols: ["O", "S", "Se", "Te", "Po"] },
+  { key: "g17", label: "17족", labelEn: "Group 17", phrase: "플염브아이", symbols: ["F", "Cl", "Br", "I", "At"] },
+  { key: "g18", label: "18족", labelEn: "Group 18", phrase: "헬네아크제라", symbols: ["He", "Ne", "Ar", "Kr", "Xe", "Rn"] },
+];
+
 export function memoryTipFor(
   element: { number: number; category: string },
   language: "ko" | "en",

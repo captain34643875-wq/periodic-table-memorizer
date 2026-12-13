@@ -480,20 +480,48 @@ main {
   background: var(--card);
   border-radius: 0 10px 10px 0;
 }
-.mnemonic-card {
+/* Mnemonics: the first syllable of each element name in a period or group. */
+.mnemonic-board {
   margin-top: 18px;
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--card);
 }
-.mnemonic-head b { display: block; font-size: var(--f-sm); letter-spacing: -0.01em; }
-.mnemonic-head small { display: block; margin-top: 3px; color: var(--ink-3); font-size: var(--f-xs); line-height: 1.5; }
-.mnemonic-list { display: grid; gap: 8px; margin-top: 12px; }
-.mnemonic-row { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
-.mnemonic-row > span { flex: 0 0 56px; color: var(--ink-3); font-size: calc(10px * var(--text-scale)); font-weight: 800; }
-.mnemonic-row b { display: block; font-size: var(--f-sm); letter-spacing: -0.01em; word-break: keep-all; }
-.mnemonic-row small { display: block; margin-top: 3px; color: var(--ink-3); font-size: calc(10px * var(--text-scale)); word-break: break-word; }
+.mnemonic-board-head b { display: block; font-size: var(--f-sm); letter-spacing: -0.01em; }
+.mnemonic-board-head small { display: block; margin-top: 3px; color: var(--ink-3); font-size: var(--f-xs); line-height: 1.5; }
+.mnemonic-block { margin-top: 14px; }
+.mnemonic-block h3 { color: var(--ink-3); font-size: calc(10px * var(--text-scale)); font-weight: 800; letter-spacing: 0.08em; }
+.mnemonic-line { display: flex; flex-direction: column; gap: 4px; padding: 9px 0; border-top: 1px solid var(--line); }
+.mnemonic-block h3 + .mnemonic-line { border-top: 0; }
+.mnemonic-text { display: flex; align-items: baseline; gap: 10px; }
+.mnemonic-text > span { flex: 0 0 56px; color: var(--ink-3); font-size: calc(10px * var(--text-scale)); font-weight: 800; }
+.mnemonic-text b { font-size: var(--f-sm); letter-spacing: -0.01em; word-break: keep-all; }
+.mnemonic-symbols { padding-left: 66px; color: var(--ink-3); font-size: calc(10px * var(--text-scale)); word-break: break-word; }
+.mnemonic-chips { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 66px; }
+.mnemonic-chip {
+  min-width: 34px;
+  min-height: 28px;
+  padding: 5px 7px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--cat);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: calc(10px * var(--text-scale));
+  font-weight: 800;
+}
+.mnemonic-chip:active { transform: translateY(1px); }
+.mnemonic-chip.nonmetal { --cat: #7fa8c9; }
+.mnemonic-chip.noble { --cat: #b08ad0; }
+.mnemonic-chip.alkali { --cat: #d98f66; }
+.mnemonic-chip.alkaline { --cat: #c9b46a; }
+.mnemonic-chip.metalloid { --cat: #6cb79c; }
+.mnemonic-chip.halogen { --cat: #6ba6dd; }
+.mnemonic-chip.metal { --cat: #9aa7b4; }
+.mnemonic-chip.transition { --cat: #8d9bc4; }
+.mnemonic-chip.lanthanide { --cat: #cc8fae; }
+.mnemonic-chip.actinide { --cat: #a08fc9; }
 
 .tip-toast {
   display: flex;
