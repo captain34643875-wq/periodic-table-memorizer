@@ -36,7 +36,7 @@ export function AppSkeleton({ language = "ko" }: { language?: "ko" | "en" }) {
           ))}
         </main>
         <div className="skeleton-nav">
-          {Array.from({ length: 6 }, (_, index) => <span key={index} className="sk-block sk-nav-item" />)}
+          {Array.from({ length: 5 }, (_, index) => <span key={index} className="sk-block sk-nav-item" />)}
         </div>
         <p className="skeleton-caption">{en ? "Preparing your study space…" : "학습 공간을 준비하고 있어요…"}</p>
       </div>

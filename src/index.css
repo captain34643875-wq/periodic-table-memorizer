@@ -251,7 +251,7 @@ main {
   width: min(calc(100% - 24px), 406px);
   height: 64px;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 2px;
   padding: 5px 8px;
   border: 1px solid var(--nav-border);
@@ -289,6 +289,52 @@ main {
 }
 .bottom-nav button:active { transform: translateY(1px); }
 .bottom-nav button.active span { color: var(--on-inverse); }
+.more-sheet-wrap {
+  position: fixed;
+  z-index: 31;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 12px calc(88px + env(safe-area-inset-bottom, 0px));
+  background: rgba(0, 0, 0, 0.28);
+}
+.more-sheet {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 406px);
+  padding: 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--nav-shadow);
+}
+.more-sheet button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--card-3);
+  color: var(--ink);
+  font-size: var(--f-sm);
+  font-weight: 700;
+  text-align: left;
+}
+.more-sheet svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.more-sheet span { flex: 1; }
+.more-sheet b { color: var(--ink-3); font-size: var(--f-sm); }
+.more-sheet button.active { background: var(--inverse); color: var(--on-inverse); }
+.more-sheet button.active b { color: var(--on-inverse); }
 
 /* 5. Shared primitives --------------------------------------------------- */
 .primary-button,
@@ -1101,7 +1147,7 @@ html[data-theme="light"] .sheet-backdrop { background: rgba(0, 0, 0, 0.5); }
 }
 
 /* 10. Flashcards --------------------------------------------------------- */
-.flashcard-screen { display: flex; flex-direction: column; padding-top: 16px; }
+.flashcard-screen { display: flex; flex-direction: column; padding-top: 16px; padding-bottom: 108px; }
 .flashcard-topline {
   display: flex;
   align-items: center;
@@ -1124,7 +1170,7 @@ html[data-theme="light"] .sheet-backdrop { background: rgba(0, 0, 0, 0.5); }
 .flashcard {
   position: relative;
   width: 100%;
-  min-height: 392px;
+  min-height: 320px;
   perspective: 1000px;
   background: none;
   text-align: left;
@@ -1132,7 +1178,7 @@ html[data-theme="light"] .sheet-backdrop { background: rgba(0, 0, 0, 0.5); }
 .flashcard-inner {
   position: relative;
   display: block;
-  min-height: 392px;
+  min-height: 320px;
   transform-style: preserve-3d;
   transition: transform 0.45s ease;
 }
@@ -1197,27 +1243,15 @@ html[data-theme="light"] .sheet-backdrop { background: rgba(0, 0, 0, 0.5); }
   border-color: rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.05);
 }
+.flashcard-back { justify-content: center; padding-bottom: 18px; }
 .flashcard-back .flashcard-facts small { color: rgba(255, 255, 255, 0.55); }
 .flashcard-back .flashcard-facts b { color: #ffffff; }
-.flashcard-tip {
-  margin-top: 10px;
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1);
-}
-.flashcard-tip small { color: rgba(255, 255, 255, 0.6); }
-.flashcard-tip p {
-  margin-top: 3px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: calc(12px * var(--text-scale));
-  line-height: 1.55;
-}
 
 .flashcard-note { margin-top: 4px; color: var(--ink-2); font-size: var(--f-xs); line-height: 1.5; }
 .flashcard-actions { display: flex; align-items: center; gap: 8px; margin-top: 26px; }
 .flashcard-actions button {
   flex: 1;
+  margin: 0;
   min-height: 50px;
   border: 1px solid var(--line-2);
   border-radius: 12px;
@@ -1227,6 +1261,12 @@ html[data-theme="light"] .sheet-backdrop { background: rgba(0, 0, 0, 0.5); }
 }
 .flashcard-actions button:active { transform: translateY(2px); }
 .learned-toggle { background: var(--inverse); border-color: var(--inverse) !important; color: var(--on-inverse) !important; }
+.flashcard-actions .primary-button {
+  min-height: 50px;
+  box-shadow: none;
+  font-size: var(--f-sm);
+}
+.flashcard-actions .primary-button:active:not(:disabled) { transform: translateY(2px); }
 /* 11. Quiz — a game loop: pick, check, see the verdict, continue --------- */
 .quiz-main {
   display: flex;
@@ -2104,7 +2144,7 @@ html[data-motion="false"] *::after {
 .skeleton-week { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; gap: 4px; margin-top: 16px; }
 .skeleton-step { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .skeleton-step-copy { display: grid; flex: 1; gap: 9px; }
-.skeleton-nav { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 22px 20px 0; padding: 8px 12px; border: 1px solid var(--nav-border); border-radius: 999px; background: var(--nav-grad); }
+.skeleton-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 22px 20px 0; padding: 8px 12px; border: 1px solid var(--nav-border); border-radius: 999px; background: var(--nav-grad); }
 .skeleton-caption { margin-top: 16px; text-align: center; color: var(--ink-3); font-size: var(--f-xs); }
 .sk-block { position: relative; display: block; overflow: hidden; background: var(--card-2); border-radius: 8px; }
 .sk-block::after {
