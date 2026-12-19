@@ -1,6 +1,7 @@
-import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { weglotPlugin } from '@weglot/translate-react/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -11,6 +12,8 @@ import siteConfiguration from './.figma/make/site.json'
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  // Weglot reads its project key from the environment; without a key it stays off.
+  const { WEGLOT_API_KEY } = loadEnv(mode, process.cwd(), '')
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
@@ -19,7 +22,8 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
     },
     plugins: [
-react(),
+      ...(WEGLOT_API_KEY && mode !== 'test' ? [weglotPlugin({ apiKey: WEGLOT_API_KEY, sourceRoot: 'src' })] : []),
+      react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),

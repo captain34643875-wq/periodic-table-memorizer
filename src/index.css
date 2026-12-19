@@ -2343,3 +2343,13 @@ html[data-theme="light"] .error-toast { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1
 .error-toast-retry { padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 9px; color: var(--ink); font-size: var(--f-xs); font-weight: 800; }
 .error-toast-close { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--ink-3); }
 .error-toast-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* 16. Smart review ------------------------------------------------------- */
+.stats-summary .muted-copy { margin-top: 10px; line-height: 1.55; }
+.stat-lines + p.muted-copy { margin: 12px 0 0; line-height: 1.55; font-variant-numeric: tabular-nums; }
+p.muted-copy[role="status"] { margin-top: 12px; text-align: center; }
+
+@media (max-width: 360px) {
+  .stats-summary strong { font-size: calc(28px * var(--text-scale)); }
+  .stat-lines span { font-size: var(--f-xs); }
+}
