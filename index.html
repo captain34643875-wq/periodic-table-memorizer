@@ -35,6 +35,43 @@
         if (meta) meta.setAttribute("content", resolved === "light" ? "#f5f5f7" : "#000000");
       })();
     </script>
+    <script>
+      /* Keep the quiz action bar above the on-screen keyboard on mobile browsers. */
+      (function () {
+        if (window.__memoriumKeyboardInsetBound) return;
+        window.__memoriumKeyboardInsetBound = true;
+        var viewport = window.visualViewport;
+        if (!viewport) return;
+        var root = document.documentElement;
+        var frame = 0;
+        var isEditable = function (element) {
+          if (!element) return false;
+          if (element.isContentEditable) return true;
+          var tag = element.tagName;
+          return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        };
+        var update = function () {
+          frame = 0;
+          var inset = 0;
+          if (isEditable(document.activeElement) && viewport.scale === 1) {
+            inset = window.innerHeight - viewport.height - viewport.offsetTop;
+            if (inset < 80) inset = 0;
+          }
+          root.style.setProperty("--kb-inset", inset > 0 ? Math.round(inset) + "px" : "0px");
+          root.setAttribute("data-kb-open", inset > 0 ? "true" : "false");
+        };
+        var schedule = function () {
+          if (frame) return;
+          frame = window.requestAnimationFrame(update);
+        };
+        viewport.addEventListener("resize", schedule);
+        viewport.addEventListener("scroll", schedule);
+        window.addEventListener("orientationchange", schedule);
+        document.addEventListener("focusin", schedule);
+        document.addEventListener("focusout", schedule);
+        schedule();
+      })();
+    </script>
     <!-- figma:head-end -->
   </head>
   <body>

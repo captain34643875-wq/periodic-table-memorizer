@@ -5693,3 +5693,244 @@ html[data-nav-labels="off"] .bottom-nav button.active svg { animation: none; }
 .data-sheet-actions { display: grid; gap: 8px; }
 .data-sheet-actions .primary-button,
 .data-sheet-actions .secondary-button { margin-top: 0; min-height: 48px; }
+
+/* ==========================================================================
+   33. Multi-device adaptation
+   · Safe areas, dynamic viewport height, touch targets and wide layouts.
+   · Mobile design stays the same; wider viewports only use the extra space.
+   ========================================================================== */
+@supports (min-height: 100dvh) {
+  body,
+  .page-shell,
+  .mobile-app,
+  .auth-screen,
+  .error-shell,
+  .startup-surface,
+  .error-shell { min-height: 100dvh; }
+  .screen-view { min-height: calc(100dvh - 96px); }
+}
+
+/* Cover displays of foldables can be narrower than 320px. */
+body { min-width: 280px; }
+@media (max-width: 319px) {
+  .app-header { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .app-header .streak { display: none; }
+}
+
+/* iOS Safe Area: keep the sticky header below the notch and Dynamic Island. */
+.app-header {
+  height: calc(60px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.skeleton-header {
+  height: calc(60px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+/* The login screen fills the viewport, so its side padding must include the Safe Area. */
+@media (min-width: 600px) {
+  .auth-screen.auth-screen-v2 {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+}
+.auth-screen-v2 .auth-close { left: max(14px, env(safe-area-inset-left, 0px)); }
+.quiz-main {
+  min-height: calc(100dvh - 60px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+.quiz-dock { bottom: var(--kb-inset, 0px); }
+html[data-kb-open="true"] .quiz-dock { padding-bottom: 14px; }
+
+/* Touch: remove double-tap delay and keep controls usable with a finger. */
+button, a, input, select, textarea, [role="button"], [role="tab"] { touch-action: manipulation; }
+.input-answer input,
+.search-box input,
+.notice-field input,
+.notice-field textarea,
+.profile-edit input,
+.auth-field input { scroll-margin-bottom: 180px; }
+
+@media (pointer: coarse) {
+  .header-back,
+  .close-button,
+  .quiz-exit,
+  .flashcard-topline .quiz-exit,
+  .auth-close,
+  .auth-screen-v2 .auth-close,
+  .auth-legal-close,
+  .auth-password-toggle { width: 44px; height: 44px; }
+  .search-clear { width: 44px; height: 44px; margin-right: -8px; }
+  .auth-tabs button,
+  .question-meta button,
+  .choice,
+  .notice-new-button,
+  .notice-card-actions button,
+  .notice-delete-confirm button { min-height: 44px; }
+  .home-notices-more { padding: 10px 4px; }
+  .segmented button { min-height: 44px; }
+  /* Expand the hit area without changing the visible pill size. */
+  button.xp-pill,
+  .home-notices-more { position: relative; }
+  button.xp-pill::after,
+  .home-notices-more::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    min-width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+
+/* iOS Safari: 16px inputs do not trigger automatic page zoom. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea:not(.data-sheet-text) { font-size: 16px; }
+}
+
+/* Wide screens: iPad, unfolded foldables and desktop. */
+@media (min-width: 700px) and (min-height: 520px) {
+  .mobile-app {
+    max-width: 1024px;
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+  main { padding: 0 max(32px, env(safe-area-inset-right, 0px)) 40px max(32px, env(safe-area-inset-left, 0px)); }
+  .app-header {
+    height: calc(68px + env(safe-area-inset-top, 0px));
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+  .app-header .brand-mark { width: 30px; }
+  .app-header .app-header-title h1 { font-size: calc(20px * var(--text-scale)); }
+  .header-rewards { gap: 8px; }
+  .xp-pill, .app-header .xp-pill, .app-header .streak { height: 36px; }
+  .bottom-nav {
+    width: min(calc(100% - 48px), 560px);
+    height: 64px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 10px;
+  }
+  .bottom-nav button { min-height: 52px; font-size: calc(11px * var(--text-scale)); }
+  .bottom-nav svg { width: 21px; height: 21px; }
+  .more-sheet-wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .more-sheet { width: min(calc(100% - 32px), 460px); }
+
+  /* Home: two columns for summary cards, three columns for the learning path. */
+  .home-main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    align-items: start;
+    padding-top: 16px;
+  }
+  .home-main > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+  .home-main > .account-cta { grid-column: 1; margin: 0; }
+  .home-main > .home-notices { grid-column: 2; margin: 0; }
+  .home-main > .streak-panel { grid-column: 1; }
+  .home-main > .progress-section { grid-column: 2; margin-top: 0; }
+  .home-main > .learning-path {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+  .home-main > .continue-button { grid-column: 1 / -1; margin-top: 0; }
+  .home-main > :not(.account-cta):not(.home-notices):not(.streak-panel):not(.progress-section):not(.learning-path):not(.continue-button) { grid-column: 1 / -1; }
+
+  /* Periodic table: use the full content width. */
+  .table-main .table-scroll {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .table-main .periodic-wrap { margin-left: auto; margin-right: auto; }
+
+  /* Compact single-column screens stay readable instead of stretching. */
+  .search-main,
+  .ranking-main,
+  .settings-main,
+  .result-main,
+  .review-main,
+  .stats-main,
+  .wrong-main,
+  .flashcard-screen { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+  /* Quiz: wider question card and two-column answers. */
+  .quiz-home {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: calc(100dvh - 68px - 108px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+  .quiz-home .quiz-start-cta { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .quiz-main { max-width: 760px; margin-left: auto; margin-right: auto; padding-bottom: 150px; }
+  .quiz-main .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .quiz-dock {
+    width: min(100%, 760px);
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  /* Element sheet: wider sheet, same bottom-sheet pattern. */
+  .detail-sheet {
+    width: min(100%, 720px);
+    max-height: min(90dvh, 900px);
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  /* Notices and contact: two columns. */
+  .notices-main,
+  .contact-main { max-width: 900px; margin-left: auto; margin-right: auto; }
+  .notices-main .notice-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .notices-main .notice-editor { max-width: 720px; }
+  .contact-main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    align-items: start;
+  }
+  .contact-main > .notice-head { grid-column: 1 / -1; }
+  .contact-main > .contact-kinds { grid-column: 1; }
+  .contact-main > .contact-form { grid-column: 1; }
+  .contact-main > .contact-history { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; }
+  .contact-main > .contact-result { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
+
+  /* Menu: two-column sections, settings rows in two columns. */
+  .menu-main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    align-items: start;
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .menu-main > .account-cta { grid-column: 1 / -1; }
+  .menu-main > .menu-section { min-width: 0; margin-bottom: 22px; }
+  .menu-main > .menu-section:last-child { grid-column: 1 / -1; }
+  .menu-main > .menu-section:last-child .menu-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Tablet landscape and desktop: lay the three learning steps in one row. */
+@media (min-width: 900px) and (min-height: 520px) {
+  .home-main > .learning-path {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  .home-main > .learning-path > .section-heading { grid-column: 1 / -1; margin-bottom: 2px; }
+  .home-main > .learning-path > .path-step { margin-bottom: 0; }
+}
+
+/* When the table fits, the swipe hint is no longer needed. */
+@media (min-width: 1000px) {
+  .table-scroll-hint { display: none; }
+  .table-main .periodic-wrap { margin-top: 16px; }
+}
+
+/* Narrow cover display: two fact columns keep element values readable. */
+@media (max-width: 280px) {
+  .detail-sheet .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
