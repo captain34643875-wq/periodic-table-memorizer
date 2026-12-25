@@ -3,6 +3,7 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
@@ -12,6 +13,15 @@ logs/
 .claude-replay.*
 .tmp-*
 /.figma/design-context/
+
+# Weglot build output and local cache
+public/translations/
+src/weglot/metadata-*
+src/weglot/*.log
+!src/weglot/cache/
+
+# Local screenshots and preview captures
+shots/
 
 # Platform-managed agentplat state, not project source. In the
 # client-initiated single-repo workspace layout (make's `Path: "."` spec) the
