@@ -5,6 +5,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title><!-- figma:title --></title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#000000" />
+    <script>
+      /* Apply the saved theme before first paint so the screen never starts dark in light mode. */
+      (function () {
+        var mode = "system";
+        try {
+          var stored = null;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var key = localStorage.key(i);
+            if (!key || key.indexOf("periodic-table-memorizer:v2:") !== 0) continue;
+            var parsed = null;
+            try { parsed = JSON.parse(localStorage.getItem(key) || "null"); } catch (error) { parsed = null; }
+            var theme = parsed && parsed.settings && parsed.settings.theme;
+            if (theme !== "light" && theme !== "dark" && theme !== "system") continue;
+            if (!stored || key.slice(-5) === "guest") stored = theme;
+          }
+          if (stored) mode = stored;
+        } catch (error) { /* Storage can be blocked; the system theme still applies. */ }
+        var resolved = mode;
+        if (mode === "system") {
+          resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = resolved;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", resolved === "light" ? "#f5f5f7" : "#000000");
+      })();
+    </script>
     <!-- figma:head-end -->
   </head>
   <body>

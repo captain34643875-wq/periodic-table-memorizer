@@ -134,6 +134,19 @@ export async function ensureProfile(user: User, nickname?: string): Promise<Prof
   return data as Profile;
 }
 
+export async function updateProfile(userId: string, nickname: string): Promise<Profile> {
+  const client = requireClient();
+  const { data, error } = await client
+    .from("profiles")
+    .update({ nickname })
+    .eq("id", userId)
+    .select("id, nickname, avatar_url")
+    .single();
+
+  if (error) throw error;
+  return data as Profile;
+}
+
 export function getAuthErrorMessage(error: unknown, language: "ko" | "en"): string {
   const code = (error as AuthError | null)?.code ?? "";
   const message = error instanceof Error ? error.message.toLowerCase() : "";
