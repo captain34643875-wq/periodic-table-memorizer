@@ -30,6 +30,13 @@ grant execute on function public.is_memorium_admin() to anon, authenticated;
 grant select on public.notices to anon, authenticated;
 grant insert, update, delete on public.notices to authenticated;
 
+revoke insert, update, delete on public.notices from authenticated;
+grant insert, update, delete on public.notices to authenticated;
+
+-- NOTE: GRANT only governs role-level access; RLS policies below must remain the sole gate for writes.
+-- Keep GRANT scoped to authenticated and rely on notices_admin_insert/update/delete policies
+-- (public.is_memorium_admin()) to enforce actual write permission.
+
 drop policy if exists notices_select_all on public.notices;
 create policy notices_select_all
   on public.notices for select

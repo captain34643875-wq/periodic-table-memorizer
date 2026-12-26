@@ -1,5 +1,7 @@
 # 원소 암기
 
+[![Checked by Trust](https://trust-backend-knnd76vaqq-du.a.run.app/api/badge/0dd72fa3-18ec-407e-b27d-54a8ba8939bb/image)](https://trust-scan.me/?utm_source=badge&utm_content=captain34643875-wq/periodic-table-memorizer)
+
 중학생이 주기율표를 살펴보고 원소를 반복해서 암기할 수 있도록 만든 모바일 학습 앱입니다.  
 주기율표 자체를 중심에 두면서, 즉시 피드백 퀴즈와 연속 학습 기록을 통해 꾸준한 학습을 돕습니다.
 
