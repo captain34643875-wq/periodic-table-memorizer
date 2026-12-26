@@ -41,16 +41,6 @@ export function newEventId(): string {
   return crypto.randomUUID();
 }
 
-export async function createStudySession(id: string, mode: "learn" | "test"): Promise<void> {
-  const db = client();
-  if (!db) return;
-  const { data: userData, error: userError } = await db.auth.getUser();
-  if (userError) throw userError;
-  if (!userData.user) return;
-  const { error } = await db.from("study_sessions").insert({ id, user_id: userData.user.id, mode });
-  if (error) throw error;
-}
-
 export async function completeStudySession(id: string): Promise<void> {
   const db = client();
   if (!db) return;

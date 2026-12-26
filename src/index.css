@@ -5590,6 +5590,49 @@ html[data-motion="false"] .hero-dust { animation: none !important; }
 .profile-edit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .profile-edit-actions .primary-button,
 .profile-edit-actions .secondary-button { margin-top: 0; min-height: 46px; }
+.profile-photo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.profile-photo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-edit .profile-photo-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--f-xs);
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+}
+.profile-edit .profile-photo-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.profile-edit .profile-photo-reset {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: var(--f-xs);
+  font-weight: 600;
+}
+.profile-photo-error { flex-basis: 100%; margin: 0; color: #d93025; font-size: var(--f-xs); }
+
+/* Quiz: answer type selector for the mastery test */
+.test-answer-type { display: grid; gap: 8px; margin-top: 12px; }
+.test-answer-type > span { color: var(--ink-2); font-size: var(--f-xs); font-weight: 700; }
+.test-answer-type .segmented { width: 100%; }
 
 /* Bottom nav: icon-only option */
 html[data-nav-labels="off"] .bottom-nav button { gap: 0; }
@@ -5636,6 +5679,63 @@ html[data-nav-labels="off"] .bottom-nav button.active svg { animation: none; }
   white-space: nowrap;
 }
 .admin-badge i { font-style: normal; font-size: calc(11px * var(--text-scale)); line-height: 1; }
+
+/* Admin tools */
+.admin-group .admin-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.admin-stats span {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+.admin-stats strong { color: var(--ink); font-size: var(--f-lg); }
+.admin-stats small { color: var(--ink-3); font-size: var(--f-xs); }
+.admin-subtitle {
+  margin: 18px 2px 8px;
+  color: var(--ink-3);
+  font-size: calc(10px * var(--text-scale));
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.admin-inquiry-meta { margin-top: 8px !important; color: var(--ink-3) !important; font-size: var(--f-xs) !important; overflow-wrap: anywhere; }
+.admin-group .notice-card-actions { margin-top: 8px; }
+.admin-group .notice-card-actions a {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--link);
+  font-size: var(--f-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+.admin-members { display: grid; gap: 8px; }
+.admin-member {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+.admin-member-copy { display: grid; gap: 2px; min-width: 0; }
+.admin-member-copy strong { overflow: hidden; color: var(--ink); font-size: var(--f-sm); text-overflow: ellipsis; white-space: nowrap; }
+.admin-member-copy small { color: var(--ink-3); font-size: var(--f-xs); }
+.admin-visibility {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-3);
+  font-size: var(--f-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.admin-visibility.public { border-color: transparent; background: color-mix(in srgb, #2fb350 16%, transparent); color: var(--ink); }
 
 /* Export / import sheets */
 .data-sheet-summary {
@@ -5717,16 +5817,62 @@ body { min-width: 280px; }
   .app-header .streak { display: none; }
 }
 
-/* iOS Safe Area: keep the sticky header below the notch and Dynamic Island. */
+/* iOS Safe Area: keep the sticky header and page content below the status bar and
+   Dynamic Island, and clear of the iPhone Duo side camera rail and side cutouts.
+   Only the part of a side inset that reaches into the centered app column is used,
+   so wide and landscape views keep their normal gutters. The header and sheet
+   backgrounds still fill the unsafe area. */
+:root {
+  --app-column-max: 430px;
+  --safe-left-in: max(0px, env(safe-area-inset-left, 0px) - max(0px, (100vw - var(--app-column-max)) / 2));
+  --safe-right-in: max(0px, env(safe-area-inset-right, 0px) - max(0px, (100vw - var(--app-column-max)) / 2));
+}
 .app-header {
   height: calc(60px + env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(18px, var(--safe-left-in));
+  padding-right: max(18px, var(--safe-right-in));
+}
+@media (max-width: 340px) {
+  .app-header {
+    padding-left: max(14px, var(--safe-left-in));
+    padding-right: max(14px, var(--safe-right-in));
+  }
 }
 .skeleton-header {
   height: calc(60px + env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
 }
+main {
+  padding-left: max(20px, var(--safe-left-in));
+  padding-right: max(20px, var(--safe-right-in));
+}
+/* Centered controls move to the center of the safe area within the app column. */
+.bottom-nav {
+  left: calc(50% + var(--safe-left-in) / 2 - var(--safe-right-in) / 2);
+  width: min(calc(100% - 24px - var(--safe-left-in) - var(--safe-right-in)), 406px);
+}
+.quiz-dock {
+  left: calc(50% + var(--safe-left-in) / 2 - var(--safe-right-in) / 2);
+  width: min(calc(100% - var(--safe-left-in) - var(--safe-right-in)), 430px);
+}
+.sheet-backdrop {
+  padding-left: var(--safe-left-in);
+  padding-right: var(--safe-right-in);
+}
+.more-sheet-wrap {
+  padding-left: max(12px, var(--safe-left-in));
+  padding-right: max(12px, var(--safe-right-in));
+}
+.auth-legal-backdrop {
+  padding-left: max(18px, var(--safe-left-in));
+  padding-right: max(18px, var(--safe-right-in));
+}
 /* The login screen fills the viewport, so its side padding must include the Safe Area. */
+.auth-screen.auth-screen-v2 {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
 @media (min-width: 600px) {
   .auth-screen.auth-screen-v2 {
     padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -5792,6 +5938,7 @@ button, a, input, select, textarea, [role="button"], [role="tab"] { touch-action
 
 /* Wide screens: iPad, unfolded foldables and desktop. */
 @media (min-width: 700px) and (min-height: 520px) {
+  :root { --app-column-max: 1024px; }
   .mobile-app {
     max-width: 1024px;
     padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
@@ -5807,7 +5954,7 @@ button, a, input, select, textarea, [role="button"], [role="tab"] { touch-action
   .header-rewards { gap: 8px; }
   .xp-pill, .app-header .xp-pill, .app-header .streak { height: 36px; }
   .bottom-nav {
-    width: min(calc(100% - 48px), 560px);
+    width: min(calc(100% - 48px - var(--safe-left-in) - var(--safe-right-in)), 560px);
     height: 64px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     padding: 6px 10px;
@@ -5867,7 +6014,7 @@ button, a, input, select, textarea, [role="button"], [role="tab"] { touch-action
   .quiz-main { max-width: 760px; margin-left: auto; margin-right: auto; padding-bottom: 150px; }
   .quiz-main .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .quiz-dock {
-    width: min(100%, 760px);
+    width: min(calc(100% - var(--safe-left-in) - var(--safe-right-in)), 760px);
     padding-left: 28px;
     padding-right: 28px;
   }
@@ -5933,4 +6080,260 @@ button, a, input, select, textarea, [role="button"], [role="tab"] { touch-action
 /* Narrow cover display: two fact columns keep element values readable. */
 @media (max-width: 280px) {
   .detail-sheet .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Auth error feedback with recovery actions. */
+.auth-feedback-stack { display: grid; gap: 8px; margin-top: 12px; }
+.auth-feedback-stack .auth-screen-feedback { margin-top: 0; }
+.auth-feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.auth-feedback-action {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--card-2);
+  color: var(--link);
+  font-size: var(--f-sm);
+  font-weight: 600;
+}
+.auth-feedback-action:active { transform: scale(0.98); }
+.auth-feedback-action:disabled { opacity: 0.5; }
+.auth-feedback-action:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ==========================================================================
+   33. Glass layer — frosted surfaces for floating UI only
+   · The header, bottom nav, quiz dock, sheet, dialogs, toasts and the sign-in
+     sheet float above content, so they get frosted glass, a soft top sheen and
+     a hairline edge. Content cards stay solid so text keeps full contrast.
+   ========================================================================== */
+:root,
+html[data-theme="dark"],
+html[data-theme="system"] {
+  --ambient-1: rgba(120, 152, 198, 0.16);
+  --ambient-2: rgba(136, 128, 168, 0.1);
+  --glass-bg: rgba(24, 24, 28, 0.66);
+  --glass-bg-strong: rgba(20, 20, 24, 0.82);
+  --glass-sheen: rgba(255, 255, 255, 0.09);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-gloss: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.32);
+  --glass-blur: blur(26px) saturate(165%);
+  --nav-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.12) 52%, rgba(255, 255, 255, 0.07) 100%);
+  --nav-pill-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="light"] {
+  --ambient-1: rgba(0, 113, 227, 0.08);
+  --ambient-2: rgba(96, 106, 134, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-sheen: rgba(255, 255, 255, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-gloss: rgba(255, 255, 255, 0.92);
+  --glass-shadow: 0 18px 44px rgba(24, 34, 56, 0.14), 0 2px 8px rgba(24, 34, 56, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --nav-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.72) 100%);
+  --nav-pill-gloss: inset 0 1px 0 rgba(255, 255, 255, 1), 0 3px 10px rgba(24, 34, 56, 0.14);
+}
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] {
+    --ambient-1: rgba(0, 113, 227, 0.08);
+    --ambient-2: rgba(96, 106, 134, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-strong: rgba(255, 255, 255, 0.84);
+    --glass-sheen: rgba(255, 255, 255, 0.6);
+    --glass-edge: rgba(255, 255, 255, 0.72);
+    --glass-gloss: rgba(255, 255, 255, 0.92);
+    --glass-shadow: 0 18px 44px rgba(24, 34, 56, 0.14), 0 2px 8px rgba(24, 34, 56, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+    --nav-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.72) 100%);
+    --nav-pill-gloss: inset 0 1px 0 rgba(255, 255, 255, 1), 0 3px 10px rgba(24, 34, 56, 0.14);
+  }
+}
+html[data-contrast="high"] {
+  --glass-bg: rgba(18, 18, 21, 0.92);
+  --glass-bg-strong: rgba(16, 16, 19, 0.95);
+  --glass-edge: rgba(255, 255, 255, 0.42);
+  --glass-sheen: rgba(255, 255, 255, 0.04);
+}
+html[data-theme="light"][data-contrast="high"] {
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-bg-strong: rgba(255, 255, 255, 0.97);
+  --glass-edge: rgba(0, 0, 0, 0.3);
+  --glass-sheen: rgba(255, 255, 255, 0.3);
+}
+
+/* Soft ambient light behind the glass (muted, two corners only). */
+.mobile-app,
+.error-shell {
+  background:
+    radial-gradient(120% 52% at 100% -4%, var(--ambient-1), transparent 62%),
+    radial-gradient(110% 46% at -10% 104%, var(--ambient-2), transparent 64%),
+    var(--paper);
+}
+
+/* Frosted floating surfaces. */
+.app-header,
+.skeleton-header,
+.bottom-nav,
+.skeleton-nav,
+.quiz-dock,
+.more-sheet,
+.detail-sheet,
+.auth-sheet,
+.auth-legal-sheet,
+.nudge-card,
+.error-screen,
+.error-toast,
+.ob-tour-card,
+.ob-hotspot-card,
+.ob-coach,
+.ob-ask-card,
+.ob-celebrate-card {
+  background:
+    linear-gradient(180deg, var(--glass-sheen) 0%, transparent 42%),
+    var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-gloss);
+}
+.app-header,
+.skeleton-header {
+  border-width: 0 0 1px;
+  box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--glass-gloss);
+}
+.bottom-nav,
+.skeleton-nav {
+  background:
+    linear-gradient(180deg, var(--glass-sheen) 0%, transparent 46%),
+    var(--glass-bg-strong);
+}
+.bottom-nav .nav-indicator,
+.skeleton-nav .nav-indicator {
+  background: var(--nav-pill-bg);
+  box-shadow: var(--nav-pill-gloss);
+}
+.quiz-dock {
+  border-width: 1px 0 0;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -14px 36px -22px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--glass-gloss);
+}
+.detail-sheet {
+  border-radius: 24px 24px 0 0;
+  border-bottom: 0;
+  background:
+    linear-gradient(180deg, var(--glass-sheen) 0%, transparent 26%),
+    var(--glass-bg-strong);
+}
+.more-sheet,
+.auth-legal-sheet,
+.nudge-card,
+.error-screen,
+.ob-ask-card,
+.ob-celebrate-card {
+  border-radius: 22px;
+}
+.ob-tour-card,
+.ob-hotspot-card,
+.ob-coach,
+.error-toast {
+  border-radius: 18px;
+}
+.auth-sheet {
+  background:
+    linear-gradient(180deg, var(--glass-sheen) 0%, transparent 34%),
+    var(--glass-bg-strong);
+}
+
+/* Dimmed backdrops under the sheets also blur the page a little. */
+.more-sheet-wrap,
+.auth-legal-backdrop,
+.sheet-backdrop {
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+.more-sheet-wrap { background: rgba(0, 0, 0, 0.34); }
+html[data-theme="light"] .more-sheet-wrap { background: rgba(0, 0, 0, 0.22); }
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .more-sheet-wrap { background: rgba(0, 0, 0, 0.22); }
+}
+
+/* Glossy accent on the main action buttons only. */
+.primary-button,
+.quiz-cta,
+.continue-button,
+.auth-primary {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(0, 0, 0, 0.06) 100%),
+    var(--apple-blue);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px -6px color-mix(in srgb, var(--apple-blue) 55%, transparent);
+}
+.primary-button:hover:not(:disabled),
+.quiz-cta:hover:not(:disabled),
+.continue-button:hover:not(:disabled),
+.auth-primary:hover:not(:disabled) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(0, 0, 0, 0.06) 100%),
+    var(--apple-blue-hover);
+}
+.primary-button:active:not(:disabled),
+.quiz-cta:active:not(:disabled),
+.continue-button:active:not(:disabled),
+.auth-primary:active:not(:disabled) {
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.admin-reply-box {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card-2);
+}
+.admin-reply-box textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--f-sm);
+  line-height: 1.5;
+  resize: vertical;
+}
+.admin-reply-box .notice-card-actions { margin-top: 0; }
+.admin-reply-box .notice-card-actions a { padding: 6px 10px; border-radius: 8px; color: var(--link); font-size: var(--f-xs); font-weight: 600; text-decoration: none; }
+
+/* Solid fallback when the user removes transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .app-header,
+  .skeleton-header,
+  .bottom-nav,
+  .skeleton-nav,
+  .quiz-dock,
+  .more-sheet,
+  .detail-sheet,
+  .auth-sheet,
+  .auth-legal-sheet,
+  .nudge-card,
+  .error-screen,
+  .error-toast,
+  .ob-tour-card,
+  .ob-hotspot-card,
+  .ob-coach,
+  .ob-ask-card,
+  .ob-celebrate-card,
+  .more-sheet-wrap,
+  .auth-legal-backdrop,
+  .sheet-backdrop {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .bottom-nav .nav-indicator,
+  .skeleton-nav .nav-indicator { background: var(--nav-active-bg); box-shadow: none; }
+  .bottom-nav .nav-indicator::before,
+  .bottom-nav .nav-indicator::after { display: none; }
 }

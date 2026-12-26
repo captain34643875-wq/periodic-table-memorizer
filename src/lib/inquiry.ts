@@ -15,7 +15,7 @@ export type InquiryInput = {
   kind: InquiryKind;
   title: string;
   body: string;
-  /** Email the user wants a reply to. Can be empty. */
+  /** Email the user wants a reply to. Required. */
   replyEmail: string;
   /** Email of the signed-in account, if any. */
   accountEmail?: string | null;
@@ -63,15 +63,16 @@ async function sendInquiryEmail(input: InquiryInput): Promise<boolean> {
   const title = input.title.trim();
   const body = input.body.trim();
   const replyEmail = input.replyEmail.trim();
+  const replyTo = replyEmail;
   const payload = {
     access_key: WEB3FORMS_ACCESS_KEY,
-    subject: `[Memorium] ${kindLabel(input.kind)}: ${title}`,
-    from_name: "Memorium 문의",
-    ...(replyEmail ? { email: replyEmail, replyto: replyEmail } : {}),
+    subject: `[MEMORIUM] ${kindLabel(input.kind)}: ${title}`,
+    from_name: "MEMORIUM 문의",
+    ...(replyTo ? { email: replyTo, replyto: replyTo } : {}),
     "문의 유형": kindLabel(input.kind),
     "제목": title,
     "내용": body,
-    "답장 받을 이메일": replyEmail || "입력 안 함",
+    "답장 받을 이메일": replyEmail,
     "계정 이메일": input.accountEmail?.trim() || "비로그인",
     "앱 버전": "1.0.0",
     "접속 환경": typeof navigator !== "undefined" ? navigator.userAgent : "unknown",
@@ -100,7 +101,7 @@ async function saveInquiry(input: InquiryInput): Promise<boolean> {
       kind: input.kind,
       title: input.title.trim(),
       body: input.body.trim(),
-      contact_email: input.replyEmail.trim() || null,
+      contact_email: input.replyEmail.trim(),
       account_email: input.accountEmail?.trim() || null,
       app_version: "1.0.0",
       client: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 300) : null,
@@ -141,11 +142,56 @@ export async function loadMyInquiries(userId: string): Promise<SentInquiry[]> {
   }));
 }
 
+export type AdminInquiry = SentInquiry & {
+  accountEmail: string | null;
+  contactEmail: string | null;
+  userId: string | null;
+};
+
+type AdminInquiryRow = SentInquiryRow & {
+  account_email: string | null;
+  contact_email: string | null;
+  user_id: string | null;
+};
+
+/** Admin only. RLS returns every inquiry to the owner account. */
+export async function loadAllInquiries(): Promise<AdminInquiry[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("inquiries")
+    .select("id, kind, title, body, created_at, account_email, contact_email, user_id")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (error) throw error;
+  return ((data ?? []) as AdminInquiryRow[]).map((row) => ({
+    id: row.id,
+    kind: row.kind === "other" ? "other" : "bug",
+    title: row.title,
+    body: row.body,
+    createdAt: row.created_at,
+    accountEmail: row.account_email,
+    contactEmail: row.contact_email,
+    userId: row.user_id,
+  }));
+}
+
+/** Admin only. Requires the admin delete policy on inquiries. */
+export async function deleteInquiry(id: string): Promise<void> {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const { data, error } = await supabase.from("inquiries").delete().eq("id", id).select("id");
+  if (error) throw error;
+  // RLS는 권한이 없을 때 오류 대신 0건 삭제로 끝난다. 삭제 여부를 확인한다.
+  if (!data || data.length === 0) throw new Error("Inquiry was not deleted.");
+}
+
 /**
  * Sends the inquiry to the owner inbox and keeps a copy in the `inquiries`
  * table when Supabase is available. Either channel can succeed on its own.
  */
 export async function submitInquiry(input: InquiryInput): Promise<InquiryResult> {
+  const replyEmail = input.replyEmail.trim();
+  if (!replyEmail) throw new Error("A reply email is required.");
+  if (!isValidEmail(replyEmail)) throw new Error("A valid reply email is required.");
   const [emailed, saved] = await Promise.all([sendInquiryEmail(input), saveInquiry(input)]);
   return { emailed, saved };
 }
